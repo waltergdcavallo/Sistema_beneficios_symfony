@@ -24,11 +24,58 @@ class VentaRepository extends ServiceEntityRepository
         ->getQuery();
     }
 
-    public function findVentasConDetalle(): Query
+    public function findVentasByUsuarioWithDetalles(int $usuarioId): array
     {
         return $this->createQueryBuilder('v')
-        ->orderBy('v.id', 'ASC')
-        ->getQuery();
+            ->innerJoin('v.detallesVenta', 'dv')
+            ->addSelect('dv')
+            ->innerJoin('dv.producto', 'p')
+            ->addSelect('p')
+            ->andWhere('v.usuario = :usuarioId')
+            ->setParameter('usuarioId', $usuarioId)
+            ->orderBy('v.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findVentaByBeneficioConRelaciones(int $beneficioId): array
+    {
+        return $this->createQueryBuilder('v')
+            ->innerJoin('v.usuario', 'u')
+            ->addSelect('u')
+            ->innerJoin('v.detallesVenta', 'dv')
+            ->addSelect('dv')
+            ->innerJoin('dv.producto', 'p')
+            ->addSelect('p')
+            ->andWhere('p.beneficio = :beneficioId')
+            ->setParameter('beneficioId', $beneficioId)
+            ->orderBy('v.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findVentasDelDia(\DateTimeImmutable $fecha): array
+    {
+        $inicioDia = $fecha->setTime(0, 0, 0);
+        $finDia = $fecha->setTime(23, 59, 59);
+    
+        return $this->createQueryBuilder('v')
+            ->innerJoin('v.usuario', 'u')
+            ->addSelect('u')
+            ->innerJoin('v.detallesVenta', 'dv')
+            ->addSelect('dv')
+            ->innerJoin('dv.producto', 'p')
+            ->addSelect('p')
+            ->leftJoin('p.beneficio', 'b')
+            ->addSelect('b')
+            ->leftJoin('b.historiales', 'h', 'WITH', 'h.usuario = u.id')
+            ->addSelect('h')
+            ->andWhere('v.fecha BETWEEN :inicio AND :fin')
+            ->setParameter('inicio', $inicioDia)
+            ->setParameter('fin', $finDia)
+            ->orderBy('v.id', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
     
 //    /**

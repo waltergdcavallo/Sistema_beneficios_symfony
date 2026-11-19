@@ -24,7 +24,7 @@ class ProductoRepository extends ServiceEntityRepository
         ->getQuery();
     }
 
-    public function findProductoByBeneficio(int $beneficioId): array
+    public function findByBeneficio(int $beneficioId): array
     {
         return $this->createQueryBuilder('p')
             ->andWhere('p.beneficio = :beneficioId')

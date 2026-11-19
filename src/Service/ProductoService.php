@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Service;
+
+use App\Repository\ProductoRepository;
+
+class ProductoService
+{
+    public function __construct(
+        private ProductoRepository $productoRepository
+    ) {}
+
+    public function obtenerProductoPorBeneficio(int $beneficioId): array
+    {
+        return $this->productoRepository->findByBeneficio($beneficioId);
+    }
+
+    public function obtenerProductoPorVenta(int $ventaId): array
+    {
+        return $this->productoRepository->findByVenta($ventaId);
+    }
+
+    public function obtenerProductos(): array
+    {
+        return $this->productoRepository->findProductosAlfabeticamente();
+    }
+}

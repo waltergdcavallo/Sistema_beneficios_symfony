@@ -11,12 +11,8 @@ use App\Controller\AbstractBaseController;
 final class BeneficioController extends AbstractController
 {
     #[Route('/beneficio/lista', name: 'app_beneficio')]
-    public function lista(
-        EntityManagerInterface $e,
-    ): Response
+    public function lista(): Response
     {
-        $beneficios=$this->$e->findBy('nombreyapellido');
-
         return $this->render('beneficio/lista.html.twig', [
             'controller_name' => 'BeneficioController',
             $beneficios => 'Beneficios',

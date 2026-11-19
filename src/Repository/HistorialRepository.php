@@ -24,6 +24,26 @@ class HistorialRepository extends ServiceEntityRepository
         ->getQuery();
     }
 
+    public function findHistorialByUsuario(int $usuarioId): array
+    {
+        return $this->createQueryBuilder('h')
+            ->andWhere('h.usuario = :usuarioId')
+            ->setParameter('usuarioId', $usuarioId)
+            ->orderBy('h.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findHistorialByBeneficio(int $beneficioId): array
+    {
+        return $this->createQueryBuilder('h')
+            ->andWhere('h.beneficio = :beneficioId')
+            ->setParameter('beneficioId', $beneficioId)
+            ->orderBy('h.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Historial[] Returns an array of Historial objects
 //     */

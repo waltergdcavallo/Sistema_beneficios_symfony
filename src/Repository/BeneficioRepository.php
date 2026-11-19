@@ -24,7 +24,7 @@ class BeneficioRepository extends ServiceEntityRepository
         ->getQuery();
     }
 
-    public function findBeneficioByProducto(int $productoId): array
+    public function findByProducto(int $productoId): array
     {
         return $this->createQueryBuilder('b')
             ->innerJoin('b.productos', 'p')
@@ -34,7 +34,7 @@ class BeneficioRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function findBeneficioFromHistorial(?int $usuarioId = null): array
+    public function findFromHistorial(?int $usuarioId = null): array
     {
         $qb = $this->createQueryBuilder('b')
             ->innerJoin('b.historiales', 'h')
@@ -49,7 +49,7 @@ class BeneficioRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
-    public function findBeneficioByEstado(string $estado): array
+    public function findByEstado(string $estado): array
     {
         return $this->createQueryBuilder('b')
             ->andWhere('b.estado = :estado')
@@ -59,7 +59,7 @@ class BeneficioRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function findBeneficioByVenta(int $ventaId): array
+    public function findByVenta(int $ventaId): array
     {
         return $this->createQueryBuilder('b')
             ->distinct()
@@ -67,6 +67,16 @@ class BeneficioRepository extends ServiceEntityRepository
             ->innerJoin('p.detallesVenta', 'dv')
             ->andWhere('dv.venta = :ventaId')
             ->setParameter('ventaId', $ventaId)
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findByCreador(string $creador): array
+    {
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.creador LIKE :creador')
+            ->setParameter('creador', '%' . trim($creador) . '%')
+            ->orderBy('b.id', 'DESC')
             ->getQuery()
             ->getResult();
     }

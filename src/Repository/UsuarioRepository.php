@@ -24,7 +24,7 @@ class UsuarioRepository extends ServiceEntityRepository
         ->getQuery();
     }
 
-    public function findUsuarioByTopVentas(?int $beneficioId = null, int $limit = 1): array
+    public function findTopByVentas(?int $beneficioId = null, int $limit = 1): array
     {
         $qb = $this->createQueryBuilder('u')
             ->select('u', 'COUNT(DISTINCT v.id) AS totalVentas')
@@ -43,7 +43,7 @@ class UsuarioRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
-    public function findUsuarioByVenta(int $ventaId): ?Usuario
+    public function findByVenta(int $ventaId): ?Usuario
     {
         return $this->createQueryBuilder('u')
             ->innerJoin('u.ventas', 'v')
@@ -53,7 +53,7 @@ class UsuarioRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    public function findUsuarioByBeneficio(int $beneficioId): array
+    public function findByBeneficio(int $beneficioId): array
     {
         return $this->createQueryBuilder('u')
             ->distinct()
@@ -66,20 +66,20 @@ class UsuarioRepository extends ServiceEntityRepository
 
     public function findVendedores(): array
     {
-        return $this->findUsuarioByRol('vendedor');
+        return $this->findByRol('vendedor');
     }
 
     public function findAdministradores(): array
     {
-        return $this->findUsuarioByRol('admin');
+        return $this->findByRol('admin');
     }
 
     public function findPendientes(): array
     {
-        return $this->findUsuarioByRol('pendiente');
+        return $this->findByRol('pendiente');
     }
 
-    private function findUsuarioByRol(string $valor): array
+    private function findByRol(string $valor): array
     {
         return $this->createQueryBuilder('u')
             ->andWhere('u.rol = :valor')
