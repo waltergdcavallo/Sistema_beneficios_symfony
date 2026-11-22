@@ -24,4 +24,14 @@ class ProductoService
     {
         return $this->productoRepository->findProductosAlfabeticamente();
     }
+    public function obtenerProductoPorId(int $id): Producto
+    {
+        $producto = $this->productoRepository->find($id);
+
+        if (!$producto) {
+            throw new NotFoundHttpException('Producto no encontrado.');
+        }
+
+        return $producto;
+    }
 }

@@ -45,4 +45,15 @@ class UsuarioService
     {
         return $this->usuarioRepository->findUsuariosAlfabeticamente();
     }
+
+    public function obtenerUsuarioPorId(int $id): Usuario
+    {
+        $usuario = $this->usuarioRepository->find($id);
+
+        if (!$usuario) {
+            throw new NotFoundHttpException('Usuario no encontrado.');
+        }
+
+        return $usuario;
+    }
 }

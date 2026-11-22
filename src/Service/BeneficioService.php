@@ -10,6 +10,11 @@ class BeneficioService
         private BeneficioRepository $beneficioRepository
     ) {}
 
+    public function obtenerBeneficiosAlfabeticamente(): array
+    {
+        return $this->beneficioRepository->findBybeneficiosAlfabeticamente();
+    }
+
     public function obtenerBeneficioPorProducto(int $productoId): array
     {
         return $this->beneficioRepository->findByProducto($productoId);
@@ -33,9 +38,20 @@ class BeneficioService
     public function obtenerBeneficioPorCreador(?string $creador = null): array
     {
         if ($creador === null || trim($creador) === '') {
-            return $this->beneficioRepository->findBy([], ['id' => 'DESC']);
+            return $this->beneficioRepository->findBy([], ['id' => 'DESC']);        //cambiar
         }
 
         return $this->beneficioRepository->findByCreador($creador);
+    }
+
+    public function obtenerBeneficioPorId(int $id): Beneficio
+    {
+        $beneficio = $this->beneficioRepository->find($id);
+
+        if (!$beneficio) {
+            throw new NotFoundHttpException('Beneficio no encontrado.');
+        }
+
+        return $beneficio;
     }
 }

@@ -24,4 +24,15 @@ class HistorialService
     {
         return $this->historialRepository->findHistorial();
     }
+
+    public function obtenerHistorialPorId(int $id): Historial
+    {
+        $historial = $this->historialRepository->find($id);
+
+        if (!$historial) {
+            throw new NotFoundHttpException('Historial no encontrado.');
+        }
+
+        return $historial;
+    }
 }
