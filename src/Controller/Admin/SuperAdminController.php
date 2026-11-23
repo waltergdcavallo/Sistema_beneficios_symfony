@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Admin\AdminController;
+namespace App\Admin\Controller;
 
 use App\Service\HistorialService;
 use App\Service\ProductoService;

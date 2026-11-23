@@ -45,6 +45,18 @@ class ProductoRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findByCreador(string $creador): array
+    {
+        return $this->createQueryBuilder('p')
+            ->innerJoin('p.beneficio', 'b')
+            ->addSelect('b')
+            ->andWhere('b.creador LIKE :creador')
+            ->setParameter('creador', '%' . trim($creador) . '%')
+            ->orderBy('p.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Producto[] Returns an array of Producto objects
 //     */

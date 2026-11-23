@@ -22,12 +22,28 @@ class VentaService
 
     public function obtenerVentaDelDia(?\DateTimeImmutable $fecha = null): array
     {
-        return $this->ventaRepository->findVentasDelDia($fecha ?? new \DateTimeImmutable('today'));
+        $fechaConsulta = $fecha ?? new \DateTimeImmutable();
+
+        return $this->ventaRepository->findVentasDelDia($fechaConsulta);
     }
 
-    public function obtenerVentaPorId(int $id): Venta
+    public function obtenerVentaDelDiaByUsuario(int $usuarioId, ?\DateTimeImmutable $fecha = null): array
     {
-        $venta = $this->ventaRepository->find($id);
+        $fechaConsulta = $fecha ?? new \DateTimeImmutable();
+
+        return $this->ventaRepository->findVentasDelDia($usuarioId, $fechaConsulta);
+    }
+
+    public function obtenerVentaDelDiaByBeneficio(int $beneficioId, ?\DateTimeImmutable $fecha = null): array
+    {
+        $fechaConsulta = $fecha ?? new \DateTimeImmutable();
+        
+        return $this->ventaRepository->findVentasDelDia($beneficioId, $fechaConsulta);
+    }
+
+    public function obtenerVentaPorId(int $ventaId): Venta
+    {
+        $venta = $this->ventaRepository->find($ventaId);
 
         if (!$venta) {
             throw new NotFoundHttpException('Venta no encontrada.');

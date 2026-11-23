@@ -24,14 +24,24 @@ class ProductoService
     {
         return $this->productoRepository->findProductosAlfabeticamente();
     }
-    public function obtenerProductoPorId(int $id): Producto
+
+    public function obtenerProductoPorId(int $productoId): Producto
     {
-        $producto = $this->productoRepository->find($id);
+        $producto = $this->productoRepository->find($productoId);
 
         if (!$producto) {
             throw new NotFoundHttpException('Producto no encontrado.');
         }
 
         return $producto;
+    }
+
+    public function obtenerProductoPorCreador(?string $creador = null): array
+    {
+        if ($creador === null || trim($creador) === '') {
+            return $this->productoRepository->findBy([], ['id' => 'DESC']);
+        }
+
+        return $this->productoRepository->findByCreador($creador);
     }
 }

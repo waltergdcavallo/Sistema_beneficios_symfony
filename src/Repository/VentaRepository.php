@@ -24,7 +24,7 @@ class VentaRepository extends ServiceEntityRepository
         ->getQuery();
     }
 
-    public function findVentasByUsuarioWithDetalles(int $usuarioId): array
+    public function findVentaByUsuarioConDetalles(int $usuarioId): array
     {
         return $this->createQueryBuilder('v')
             ->innerJoin('v.detallesVenta', 'dv')
@@ -54,7 +54,7 @@ class VentaRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function findVentasDelDia(\DateTimeImmutable $fecha): array
+    public function findVentaDelDia(\DateTimeImmutable $fecha): array
     {
         $inicioDia = $fecha->setTime(0, 0, 0);
         $finDia = $fecha->setTime(23, 59, 59);
@@ -73,6 +73,58 @@ class VentaRepository extends ServiceEntityRepository
             ->andWhere('v.fecha BETWEEN :inicio AND :fin')
             ->setParameter('inicio', $inicioDia)
             ->setParameter('fin', $finDia)
+            ->orderBy('v.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findVentaDelDiaByUsuario(int $usuarioId, \DateTimeImmutable $fecha): array
+    {
+        $inicioDia = $fecha->setTime(0, 0, 0);
+        $finDia = $fecha->setTime(23, 59, 59);
+
+        return $this->createQueryBuilder('v')
+            ->innerJoin('v.usuario', 'u')
+            ->addSelect('u')
+            ->innerJoin('v.detallesVenta', 'dv')
+            ->addSelect('dv')
+            ->innerJoin('dv.producto', 'p')
+            ->addSelect('p')
+            ->leftJoin('p.beneficio', 'b')
+            ->addSelect('b')
+            ->leftJoin('b.historiales', 'h', 'WITH', 'h.usuario = u.id')
+            ->addSelect('h')
+            ->andWhere('v.fecha BETWEEN :inicio AND :fin')
+            ->andWhere('u.id = :usuarioId')
+            ->setParameter('inicio', $inicioDia)
+            ->setParameter('fin', $finDia)
+            ->setParameter('usuarioId', $usuarioId)
+            ->orderBy('v.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findVentaDelDiaByBeneficio(int $beneficioId, \DateTimeImmutable $fecha): array
+    {
+        $inicioDia = $fecha->setTime(0, 0, 0);
+        $finDia = $fecha->setTime(23, 59, 59);
+
+        return $this->createQueryBuilder('v')
+            ->innerJoin('v.usuario', 'u')
+            ->addSelect('u')
+            ->innerJoin('v.detallesVenta', 'dv')
+            ->addSelect('dv')
+            ->innerJoin('dv.producto', 'p')
+            ->addSelect('p')
+            ->leftJoin('p.beneficio', 'b')
+            ->addSelect('b')
+            ->leftJoin('b.historiales', 'h', 'WITH', 'h.usuario = u.id')
+            ->addSelect('h')
+            ->andWhere('v.fecha BETWEEN :inicio AND :fin')
+            ->andWhere('b.id = :beneficioId')
+            ->setParameter('inicio', $inicioDia)
+            ->setParameter('fin', $finDia)
+            ->setParameter('beneficioId', $beneficioId)
             ->orderBy('v.id', 'DESC')
             ->getQuery()
             ->getResult();
