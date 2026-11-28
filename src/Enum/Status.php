@@ -8,6 +8,15 @@ enum Status: string
     case PENDIENTE = 'PENDIENTE';
     case TERMINADO = 'TERMINADO';
 
+    public function label(): string
+    {
+        return match ($this) {
+            self::ACTIVO => 'Activo',
+            self::PENDIENTE => 'Pendiente',
+            self::TERMINADO => 'Terminado',
+        };
+    }
+
     public static function choices(): array
     {
         return [

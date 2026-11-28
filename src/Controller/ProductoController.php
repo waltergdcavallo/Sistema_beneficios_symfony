@@ -38,4 +38,28 @@ final class ProductoController extends AbstractController
             'Producto' => $producto=$this->productoService->obtenerProductoPorId($productoId),
         ]);
     }
+
+    #[Route('/admin/producto/crear', name: 'producto_crear', methods: ['GET', 'POST'])]
+    public function crear(Request $request): Response
+    {
+        $producto = new Producto();
+        $form = $this->createForm(ProductoType::class, $producto);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                $this->productoService->crear($producto);
+
+                $this->addFlash('success', 'Producto creado correctamente.');
+
+                return $this->redirectToRoute('admin/producto/listar');
+            } catch (\DomainException $e) {
+                $this->addFlash('error', $e->getMessage());
+            }
+        }
+
+        return $this->render('producto/crear.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
 }

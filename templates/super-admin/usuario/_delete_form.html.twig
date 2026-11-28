@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_usuario_delete', {'id': usuario.id}) }}" onsubmit="return confirm('Estás seguro de borrar el usuario?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ usuario.id) }}">
+    <button class="btn">Delete</button>
+</form>

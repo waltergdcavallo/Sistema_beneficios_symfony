@@ -51,4 +51,26 @@ class SuperAdminController extends AbstractController
             'beneficios' => $this->beneficioService->obtenerBeneficios(),
         ]);
     }
+
+    #[Route('/superadmin/usuario/{id}/eliminar', name: 'super_admin_usuario_eliminar', methods: ['POST'])]
+    public function eliminar(Request $request, Usuario $usuario): Response
+    {
+        $token = (string) $request->request->get('_token');
+
+        if (!$this->isCsrfTokenValid('eliminar_usuario_' . $usuario->getId(), $token)) {
+            $this->addFlash('error', 'Token CSRF inválido.');
+
+            return $this->redirectToRoute('inicio');
+        }
+
+        try {
+            $this->usuarioService->borrar($usuario);
+
+            $this->addFlash('success', 'Usuario eliminado correctamente.');
+        } catch (\DomainException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
+
+        return $this->redirectToRoute('inicio');
+    }
 }

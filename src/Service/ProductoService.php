@@ -2,11 +2,14 @@
 
 namespace App\Service;
 
+use App\Entity\Producto;
 use App\Repository\ProductoRepository;
+use Doctrine\ORM\EntityManagerInterface;
 
 class ProductoService
 {
     public function __construct(
+        private readonly EntityManagerInterface $entityManager,
         private ProductoRepository $productoRepository
     ) {}
 
@@ -43,5 +46,59 @@ class ProductoService
         }
 
         return $this->productoRepository->findByCreador($creador);
+    }
+
+    public function crear(Producto $producto): Producto
+    {
+        $this->validarParaCrear($producto);
+
+        $this->entityManager->persist($producto);
+        $this->entityManager->flush();
+
+        return $producto;
+    }
+
+    private function validarParaCrear(Producto $producto): void
+    {
+        $nombre = trim((string) $producto->getNombre());
+        if ($nombre === '') {
+            throw new \DomainException('El producto debe tener un nombre.');
+        }
+
+        if ($this->productoRepository->findOneBy(['nombre' => $nombre]) !== null) {
+            throw new \DomainException('Ya existe un producto con ese nombre.');
+        }
+
+        $precio = $producto->getPrecio();
+        if ($precio === null) {
+            throw new \DomainException('Debés asignar un precio al producto.');
+        }
+    }
+
+    public function editar(Producto $producto): Producto
+    {
+        $this->validarParaEditar($producto);
+
+        $this->entityManager->flush();
+
+        return $producto;
+    }
+
+    private function validarParaEditar(Producto $producto): void
+    {
+        //
+    }
+
+    public function borrar(Producto $producto): Producto
+    {
+        $this->validarParaBorrar($producto);
+        
+        $this->entityManager->remove($producto);
+        $this->entityManager->flush();
+    }
+
+    private function validarParaBorrar(Producto $producto): void
+    {
+        //
     }
 }

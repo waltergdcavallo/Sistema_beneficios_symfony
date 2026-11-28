@@ -2,12 +2,16 @@
 
 namespace App\Service;
 
+use App\Entity\Beneficio;
+use App\Enum\Status;
 use App\Repository\BeneficioRepository;
+use Doctrine\ORM\EntityManagerInterface;
 
 class BeneficioService
 {
     public function __construct(
-        private BeneficioRepository $beneficioRepository
+        private readonly EntityManagerInterface $entityManager,
+        private readonly BeneficioRepository $beneficioRepository
     ) {}
 
     public function obtenerBeneficiosAlfabeticamente(): array
@@ -53,5 +57,68 @@ class BeneficioService
         }
 
         return $beneficio;
+    }
+
+    public function crear(Beneficio $beneficio): Beneficio
+    {
+        $this->validarParaCrear($beneficio);
+
+        $this->entityManager->persist($beneficio);
+        $this->entityManager->flush();
+
+        return $beneficio;
+    }
+
+    private function validarParaCrear(Beneficio $beneficio): void
+    {
+        $nombre = trim((string) $beneficio->getNombre());
+        if ($nombre === '') {
+            throw new \DomainException('El beneficio debe tener un nombre.');
+        }
+
+        if ($this->beneficioRepository->findOneBy(['nombre' => $nombre]) !== null) {
+            throw new \DomainException('Ya existe un beneficio con ese nombre.');
+        }
+
+        $estado = $beneficio->getEstado();
+        if ($estado === null) {
+            throw new \DomainException('Debés asignar un estado al beneficio.');
+        }
+
+        if ($estado === Status::TERMINADO) {
+            throw new \DomainException('No podés crear un beneficio directamente en estado TERMINADO.');
+        }
+    }
+
+    public function editar(Beneficio $beneficio): Beneficio
+    {
+        $this->validarParaEditar($beneficio);
+
+        $this->entityManager->flush();
+
+        return $beneficio;
+    }
+
+    private function validarParaEditar(Beneficio $beneficio): void
+    {
+        $estado = $beneficio->getEstado();
+        if ($estado === null) {
+            throw new \DomainException('Debés asignar un estado al beneficio.');
+        }
+    }
+
+    public function borrar(Beneficio $beneficio): Beneficio
+    {
+        $this->validarParaBorrar($beneficio);
+
+        $this->entityManager->remove($beneficio);
+        $this->entityManager->flush();
+    }
+
+    private function validarParaBorrar(Beneficio $beneficio): void
+    {
+        if ($beneficio->getEstado() === Status::ACTIVO) {
+             throw new \DomainException('No podés eliminar un beneficio activo.');
+        }
     }
 }

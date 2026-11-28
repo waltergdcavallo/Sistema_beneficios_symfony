@@ -7,6 +7,7 @@ use App\Repository\UsuarioRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UsuarioRepository::class)]
 class Usuario
@@ -16,24 +17,32 @@ class Usuario
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank(message: 'El nombre es obligatorio.', groups: ['crear', 'editar'])]
+    #[Assert\Length(min: 2, max: 100, groups: ['crear', 'editar'])]
     #[ORM\Column(length: 255)]
     private ?string $Nombre = null;
 
     #[ORM\Column(length: 255)]
     private ?string $Apellido = null;
 
+    #[Assert\NotBlank(message: 'El DNI es obligatorio.', groups: ['crear', 'editar'])]
+    #[Assert\Length(min: 8, max:8, groups: ['crear', 'editar'])]
     #[ORM\Column]
     private ?int $Dni = null;
 
     #[ORM\Column]
     private ?int $Telefono = null;
 
+    #[Assert\NotBlank(message: 'El email es obligatorio.', groups: ['crear', 'editar'])]
+    #[Assert\Email(message: 'Ingresá un email válido.', groups: ['crear', 'editar'])]
     #[ORM\Column(length: 255)]
     private ?string $Email = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $Direccion = null;
 
+    #[Assert\NotBlank(message: 'La contraseña es obligatoria.', groups: ['crear'])]
+    #[Assert\Length(min: 8, groups: ['crear'])]
     #[ORM\Column(length: 255)]
     private ?string $Contraseña = null;
 

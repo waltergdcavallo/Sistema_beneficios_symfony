@@ -3,11 +3,13 @@
 namespace App\Controller;
 
 use App\Service\BeneficioService;
+use App\Entity\Beneficio;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Controller\AbstractBaseController;
-use Symfony\Component\HttpFoundation\Request;
+use App\Form\BeneficioType;
 
 final class BeneficioController extends AbstractController
 {

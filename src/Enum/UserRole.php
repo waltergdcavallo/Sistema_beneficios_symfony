@@ -9,6 +9,16 @@ enum UserRole: string
     case ROLE_PENDIENTE = 'ROLE_PENDIENTE';
     case ROLE_SUPER_ADMIN = 'ROLE_SUPER_ADMIN';
 
+    public function label(): string
+    {
+        return match ($this) {
+            self::ROLE_ADMINISTRADOR => 'Administrador',
+            self::ROLE_VENDEDOR => 'Vendedor',
+            self::ROLE_PENDIENTE => 'Pendiente',
+            self::ROLE_SUPER_ADMIN => 'SuperAdmin',
+        };
+    }
+    
     public static function choices(): array
     {
         return [
