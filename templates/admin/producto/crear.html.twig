@@ -1,0 +1,19 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Crear producto{% endblock %}
+
+{% block navbar %}
+    {{ parent() }}
+{% endblock %}
+
+{% block messages %}
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+    <h1>Crear producto</h1>
+
+    {{ include('admin/producto/_form.html.twig') }}
+
+    <a href="{{ path('app_producto_lista_admin') }}">volver a la lista</a>
+{% endblock %}

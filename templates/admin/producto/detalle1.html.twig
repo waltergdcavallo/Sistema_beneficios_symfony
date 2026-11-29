@@ -1,0 +1,23 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Detalle de Producto{% endblock %}
+
+{% block body %}
+    {% set campos_producto = [
+        { etiqueta: 'ID', campo: 'id' },
+        { etiqueta: 'Nombre', campo: 'Nombre' },
+        { etiqueta: 'Precio', campo: fn(p) => '$' ~ p.Precio },
+        { etiqueta: 'Stock inicial', campo: 'StockInicial' },
+        { etiqueta: 'Stock actual', campo: 'StockActual' },
+    ] %}
+
+    {% include 'shared/_detalle.html.twig' with {
+        titulo: 'Detalle del producto',
+        entidad: producto,
+        campos: campos_producto,
+        ruta_volver: 'admin_producto_lista',
+        ruta_editar: 'admin_producto_editar',
+        ruta_eliminar: 'admin_producto_eliminar',
+        csrf_prefijo: 'delete_producto'
+    } only %}
+{% endblock %}

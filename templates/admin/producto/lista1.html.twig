@@ -1,0 +1,32 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Productos{% endblock %}
+
+{% block navbar %}
+    {{ parent() }}
+{% endblock %}
+
+{% block messages %}
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+    <h1>Productos</h1>
+
+    <a href="{{ path('app_producto_crear_admin') }}">Crear producto</a>
+
+    {% set columnas_producto = [
+        { etiqueta: 'ID', campo: 'id' },
+        { etiqueta: 'Nombre', campo: 'Nombre' },
+        { etiqueta: 'Precio', campo: fn(p) => '$' ~ p.Precio },
+        { etiqueta: 'Stock inicial', campo: 'Stock_Inicial' },
+        { etiqueta: 'Stock actual', campo: 'Stock_Actual' },
+    ] %}
+
+    {% include 'shared/_tabla_lista.html.twig' with {
+        columnas: columnas_producto,
+        filas: productos,
+        ruta_ver: 'admin_producto_ver',
+        ruta_editar: 'admin_producto_editar',
+    } only %}
+{% endblock %}

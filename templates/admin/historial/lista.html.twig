@@ -1,6 +1,14 @@
-{% extends 'layout.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
 {% block title %}Hello HistorialController!{% endblock %}
+
+{% block navbar %}
+    {{ parent() }}
+{% endblock %}
+
+{% block messages %}
+    {{ parent() }}
+{% endblock %}
 
 {% block body %}
 <style>

@@ -1,0 +1,19 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Crear beneficio{% endblock %}
+
+{% block navbar %}
+    {{ parent() }}
+{% endblock %}
+
+{% block messages %}
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+    <h1>Crear beneficio</h1>
+
+    {{ include('shared/_form.html.twig') }}
+
+    <a href="{{ path('app_beneficio_lista_admin') }}">Volver a la lista</a>
+{% endblock %}

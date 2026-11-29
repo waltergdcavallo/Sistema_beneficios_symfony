@@ -1,1 +1,9 @@
-{% extends 'layout.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
+
+{% block navbar %}
+    {{ parent() }}
+{% endblock %}
+
+{% block messages %}
+    {{ parent() }}
+{% endblock %}

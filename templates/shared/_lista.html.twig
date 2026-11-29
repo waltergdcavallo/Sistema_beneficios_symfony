@@ -1,0 +1,58 @@
+{% set tiene_acciones = (ruta_ver is defined and ruta_ver)
+    or (ruta_editar is defined and ruta_editar)
+    or (ruta_eliminar is defined and ruta_eliminar) %}
+{% set total_columnas = columnas|length + (tiene_acciones ? 1 : 0) %}
+
+{% if ruta_crear is defined and ruta_crear %}
+    <div class="mb-3">
+        <a href="{{ path(ruta_crear) }}">
+            Crear {% set nombre = item %}
+        </a>
+    </div>
+{% endif %}
+
+<table class="table">
+    <thead>
+        <tr>
+            {% for col in columnas %}
+                <th>{{ col.etiqueta }}</th>
+            {% endfor %}
+            {% if tiene_acciones %}
+                <th>Acciones</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for fila in filas %}
+            <tr>
+                {% for col in columnas %}
+                    <td>
+                        {% if col.campo is callable %}
+                            {{ col.campo(fila) }}
+                        {% else %}
+                            {{ attribute(fila, col.campo) }}
+                        {% endif %}
+                    </td>
+                {% endfor %}
+
+                {% if tiene_acciones %}
+                    <td>
+                        {% include 'shared/_fila_acciones.html.twig' with {
+                            id: fila.id,
+                            ruta_ver: ruta_ver ?? null,
+                            ruta_editar: ruta_editar ?? null,
+                            ruta_eliminar: ruta_eliminar ?? null,
+                            csrf_prefijo: csrf_prefijo ?? null
+                        } only %}
+                    </td>
+                {% endif %}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="{{ total_columnas }}">
+                    {{ mensaje_vacio ?? 'No hay registros encontrados.' }}
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

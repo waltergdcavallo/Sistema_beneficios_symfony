@@ -1,20 +1,52 @@
-{% extends 'layout.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}Hello ProductoController!{% endblock %}
+{% block title %}Producto index{% endblock %}
+
+{% block navbar %}
+    {{ parent() }}
+{% endblock %}
+
+{% block messages %}
+    {{ parent() }}
+{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <h1>Producto index</h1>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <a href="{{ path('app_producto_crear_admin') }}">Crear producto</a>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/xampp/htdocs/Sistema_beneficios_symfony/src/Controller/ProductoController.php</code></li>
-        <li>Your template at <code>C:/xampp/htdocs/Sistema_beneficios_symfony/templates/producto/index.html.twig</code></li>
-    </ul>
-</div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock inicial</th>
+                <th>Stock actual</th>
+                <th>Beneficio asociado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for producto in Productos %}
+            <tr>
+                <td>{{ producto.id }}</td>
+                <td>{{ producto.Nombre }}</td>
+                <td>{{ producto.Precio }}</td>
+                <td>{{ producto.Stock_Inicial }}</td>
+                <td>{{ producto.Stock_Actual }}</td>
+                <td>{{ producto.Beneficio.Nombre }}</td>
+                <td>
+                    <a href="{{ path('app_producto_detalle_admin', {'id': producto.id}) }}">Ver</a>
+                    <a href="{{ path('app_producto_editar_admin', {'id': producto.id}) }}">Editar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">No existen productos</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
 {% endblock %}

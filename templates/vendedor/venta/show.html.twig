@@ -1,0 +1,58 @@
+{% extends 'vendedor/layout.html.twig' %}
+
+{% block title %}Usuario{% endblock %}
+
+{% block body %}
+    <h1>Usuario</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ usuario.id }}</td>
+            </tr>
+            <tr>
+                <th>Nombre</th>
+                <td>{{ usuario.Nombre }}</td>
+            </tr>
+            <tr>
+                <th>Apellido</th>
+                <td>{{ usuario.Apellido }}</td>
+            </tr>
+            <tr>
+                <th>Dni</th>
+                <td>{{ usuario.Dni }}</td>
+            </tr>
+            <tr>
+                <th>Telefono</th>
+                <td>{{ usuario.Telefono }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ usuario.Email }}</td>
+            </tr>
+            <tr>
+                <th>Direccion</th>
+                <td>{{ usuario.Direccion }}</td>
+            </tr>
+            <tr>
+                <th>Contraseña</th>
+                <td>{{ usuario.Contraseña }}</td>
+            </tr>
+            <tr>
+                <th>Rol</th>
+                <td>{{ usuario.Rol }}</td>
+            </tr>
+            <tr>
+                <th>Foto</th>
+                <td>{{ usuario.Foto }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_usuario_index') }}">back to list</a>
+
+    <a href="{{ path('app_usuario_edit', {'id': usuario.id}) }}">edit</a>
+
+    {{ include('usuario/_delete_form.html.twig') }}
+{% endblock %}
