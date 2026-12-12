@@ -16,11 +16,19 @@ class SuperAdminProductoController extends AbstractController
         private ProductoService $productoService
     ) {}
 
-    #[Route('/productos/listar', name: 'super_admin_productos', methods: ['GET'])]
-    public function productos(): Response
+    #[Route('/producto/listar', name: 'producto_lista_super_admin', methods: ['GET'])]
+    public function productoListaSuperAdmin(): Response
     {
         return $this->render('super_admin/producto/listar.html.twig', [
             'productos' => $this->productoService->obtenerProductos(),
+        ]);
+    }
+
+    #[Route('/producto/{id}/detalle', name: 'producto_detalle_super_admin')]
+    public function productoDetalleSuperAdmin(int $productoId): Response
+    {
+        return $this->render('/producto/detalle.html.twig', [
+            'producto' => $producto=$this->productoService->obtenerProductoPorId($productoId),
         ]);
     }
 }

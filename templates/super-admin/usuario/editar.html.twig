@@ -1,13 +1,33 @@
 {% extends 'super-admin/layout.html.twig' %}
 
-{% block title %}Editar Usuario{% endblock %}
+{% block title %}Editar Perfil{% endblock %}
 
 {% block body %}
-    <h1>Editar Usuario</h1>
 
-    {{ include('usuario/_form.html.twig', {'button_label': 'Update'}) }}
+    <body class="form-super-admin">
 
-    <a href="{{ path('app_usuario_index') }}">back to list</a>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
 
-    {{ include('usuario/_delete_form.html.twig') }}
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <div>
+
+        <h1>Editar Perfil</h1>
+
+        <a href="{{ path('inicio_super_admin') }}" class="button-confirm">Volver a la inicio</a>
+
+    </div>
+
+    {{ include('shared/_form.html.twig', {'button_label': 'Update'}) }}
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
+
 {% endblock %}

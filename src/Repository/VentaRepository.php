@@ -129,6 +129,25 @@ class VentaRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+     public function findVentaByCreador(int $creador): array
+    {
+        return $this->createQueryBuilder('v')
+            ->distinct()
+            ->innerJoin('v.usuario', 'u')
+            ->addSelect('u')
+            ->innerJoin('v.detallesVenta', 'dv')
+            ->addSelect('dv')
+            ->innerJoin('dv.producto', 'p')
+            ->addSelect('p')
+            ->innerJoin('p.beneficio', 'b')
+            ->addSelect('b')
+            ->andWhere('b.creador = :creador')
+            ->setParameter('creador', $creador)
+            ->orderBy('v.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
     
 //    /**
 //     * @return Venta[] Returns an array of Venta objects

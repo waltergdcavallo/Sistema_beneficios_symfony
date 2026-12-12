@@ -1,48 +1,70 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Lista de usuarios por beneficio{% endblock %}
-
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
-
-{% block messages %}
-    {{ parent() }}
-{% endblock %}
+{% block title %}Listado de usuarios por beneficio{% endblock %}
 
 {% block body %}
-    <h1>Vendedores del beneficio: {{ usuario.Beneficio.nombre }}</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Foto</th>
-                <th>Nombre</th>
-                <th>Apellido</th>
-                <th>Dni</th>
-                <th>Telefono</th>
-                <th>Email</th>
-                <th>Direccion</th>
-                <th>Rol</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for usuario in Usuarios %}
-            <tr>
-                <td>{{ usuario.Foto }}</td>
-                <td>{{ usuario.Nombre }}</td>
-                <td>{{ usuario.Apellido }}</td>
-                <td>{{ usuario.Dni }}</td>
-                <td>{{ usuario.Telefono }}</td>
-                <td>{{ usuario.Email }}</td>
-                <td>{{ usuario.Direccion }}</td>
-                <td>{{ usuario.Rol }}</td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="11">No existen usuarios anotados</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    <body class="lista-admin">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+    
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <h1>Listado de usuarios del beneficio: {{ beneficio.nombre }}</h1>
+            </div>
+
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>DNI</th>
+                            <th>Telefono</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usuario in usuarios %}
+                            <tr>
+                                <td>{{ usuario.foto }}</td>
+                                <td>{{ usuario.nombre }}</td>
+                                <td>{{ usuario.apellido }}</td>
+                                <td>{{ usuario.dni }}</td>
+                                <td>{{ usuario.telefono }}</td>
+                                <td>{{ usuario.email }}</td>
+                                <td>{{ usuario.rol }}</td>
+                                <td>
+                                    <a href="{{ path('usuario_beneficio_detalle_admin', {usuarioId: usuar io.id}) }}">
+                                        Ver usuario
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6">No hay registros cargados.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
 {% endblock %}
+

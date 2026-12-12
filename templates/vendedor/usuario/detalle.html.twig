@@ -1,0 +1,74 @@
+{% extends 'vendedor/layout.html.twig' %}
+
+{% block title %}Usuario{% endblock %}
+
+{% block body %}
+    <body class="detalle-vendedor">
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <h1>Perfil</h1>
+
+                <div>
+                   <div>
+                        <span>Foto</span>
+                        {% if usuario.foto %}
+                            <img src="{{ asset(usuario.foto) }}" alt="Foto de {{ usuario.nombre }}">
+                        {% else %}
+                            <img src="{{ asset('images/default-usuario.png') }}">
+                        {% endif %}
+                    </div>
+                    <div>
+                        <span>Nombre</span>
+                        <span>{{ usaurio.nombre }}</span>
+                    </div>
+                    <div>
+                        <span>Apellido</span>
+                        <span>{{ usaurio.apellido }}</span>
+                    </div>
+                    <div>
+                        <span>DNI</span>
+                        <span>{{ usuario.dni }}</span>
+                    </div>
+                    <div>
+                        <span>Telefono</span>
+                        <span>{{ usuario.telefono }}</span>
+                    </div>
+                    <div>
+                        <span>Email</span>
+                        <span>{{ usuario.email }}</span>
+                    </div>
+                    <div>
+                        <span>Dirección</span>
+                        <span>{{ usuario.direccion }}</span>
+                    </div>
+                    <div>
+                        <span>Rol</span>
+                        <span>{{ usuario.rol }}</span>
+                    </div>
+                </div>
+
+                <div>
+                    <a href="{{ path('inicio_vendedor') }}">
+                        Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+    
+    </body>
+
+{% endblock %}

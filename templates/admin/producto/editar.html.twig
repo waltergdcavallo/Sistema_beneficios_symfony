@@ -1,21 +1,41 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Editar Usuario{% endblock %}
-
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
-
-{% block messages %}
-    {{ parent() }}
-{% endblock %}
+{% block title %}Editar Producto{% endblock %}
 
 {% block body %}
-    <h1>Editar Usuario</h1>
 
-    {{ include('usuario/_form.html.twig', {'button_label': 'Update'}) }}
+    <body class="form-admin">
 
-    <a href="{{ path('app_usuario_index') }}">back to list</a>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
 
-    {{ include('usuario/_delete_form.html.twig') }}
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <div>
+
+        <h1>Editar Producto</h1>
+
+        <a href="{{ path('producto_lista_admin') }}" class="button-confirm">Volver a la lista</a>
+
+        {% include 'shared/_delete.html.twig' with {
+        ruta_eliminar: 'producto_delete',
+        id: producto.id,
+        csrf_prefijo: 'delete',
+        mensaje_confirmacion: '¿Seguro que querés eliminar este producto?',
+        texto_boton: 'Eliminar producto'
+        } %}
+
+    </div>
+
+    {{ include('shared/_form.html.twig', {'button_label': 'Update'}) }}
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
+
 {% endblock %}

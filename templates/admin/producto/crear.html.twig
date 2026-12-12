@@ -2,18 +2,32 @@
 
 {% block title %}Crear producto{% endblock %}
 
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
-
-{% block messages %}
-    {{ parent() }}
-{% endblock %}
-
 {% block body %}
-    <h1>Crear producto</h1>
 
-    {{ include('admin/producto/_form.html.twig') }}
+    <body class="form-admin">
 
-    <a href="{{ path('app_producto_lista_admin') }}">volver a la lista</a>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <div>
+
+        <h1>Crear producto</h1>
+
+        <a href="{{ path('producto_lista_admin') }}">Volver a la lista</a>
+
+    </div>
+
+    {{ include('shared/_form.html.twig') }}
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
+    
 {% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block navbar %}
+    <nav class="navbar-pendiente" aria-label="Navegación de usuario pendiente">
+        <div>
+            <a href="{{ path('inicio_pendiente') }}">
+                Sistema de Beneficios
+            </a>
+
+            <div>
+                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
+                <a href="{#{ path('app_estado_solicitud') }#}">Estado de cuenta</a>
+            </div>
+
+            <div>
+                <span>Pendiente</span>
+
+                <a href="{#{ path('app_perfil') }#}">
+                    <img src="{#{ asset('images/avatar-default.png') }#}" alt="Foto de perfil">
+                    <span>Ver perfil</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+{% endblock %}
+
+{% block footer %}
+    <footer class="footer-pendiente">
+        <div>
+            <div>
+                <span>Sistema de Beneficios</span>
+                <p>
+                    Tu cuenta está pendiente de revisión; mientras tanto podés consultar beneficios y el estado de tu solicitud.
+                </p>
+            </div>
+
+            <div>
+                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
+                <a href="{#{ path('app_estado_solicitud') }#}">Estado de cuenta</a>
+                <a href="{#{ path('app_perfil') }#}">Mi perfil</a>
+            </div>
+
+            <span>© {{ 'now'|date('Y') }} Sistema de Beneficios</span>
+        </div>
+    </footer>
+{% endblock %}

@@ -1,72 +1,62 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Usuario{% endblock %}
-
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
-
-{% block messages %}
-    {{ parent() }}
-{% endblock %}
+{% block title %}Producto{% endblock %}
 
 {% block body %}
-    <h1>Usuario</h1>
+    <body class="detalle-admin">
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ usuario.id }}</td>
-            </tr>
-            <tr>
-                <th>Nombre</th>
-                <td>{{ usuario.Nombre }}</td>
-            </tr>
-            <tr>
-                <th>Apellido</th>
-                <td>{{ usuario.Apellido }}</td>
-            </tr>
-            <tr>
-                <th>Dni</th>
-                <td>{{ usuario.Dni }}</td>
-            </tr>
-            <tr>
-                <th>Telefono</th>
-                <td>{{ usuario.Telefono }}</td>
-            </tr>
-            <tr>
-                <th>Email</th>
-                <td>{{ usuario.Email }}</td>
-            </tr>
-            <tr>
-                <th>Direccion</th>
-                <td>{{ usuario.Direccion }}</td>
-            </tr>
-            <tr>
-                <th>Contraseña</th>
-                <td>{{ usuario.Contraseña }}</td>
-            </tr>
-            <tr>
-                <th>Rol</th>
-                <td>{{ usuario.Rol }}</td>
-            </tr>
-            <tr>
-                <th>Foto</th>
-                <td>{{ usuario.Foto }}</td>
-            </tr>
-        </tbody>
-    </table>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
 
-    <a href="{{ path('app_usuario_index') }}">back to list</a>
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
 
-    <a href="{{ path('app_usuario_edit', {'id': usuario.id}) }}">edit</a>
+    <section>
+        <div>
+            <div>
+                <h1>{{ producto.nombre }}</h1>
 
-    {% include 'shared/_eliminar.html.twig' with {
-    ruta_eliminar: 'admin_usuario_eliminar',
-    id: usuario.id,
-    csrf_prefijo: 'delete_usuario',
-    mensaje_confirmacion: '¿Seguro que querés eliminar este usuario?'
-    } only %}
+                <div>
+                    <div>
+                        {% if producto.beneficio.imagen %}
+                            <img src="{{ asset(producto.beneficio.imagen) }}" alt="Imagen de {{ producto.beneficio.nombre }}">
+                        {% else %}
+                            <img src="{{ asset('images/default-beneficio.png') }}">
+                        {% endif %}
+                    </div>
+                    <div>
+                        <span>Nombre</span>
+                        <span>{{ beneficio.nombre }}</span>
+                    </div>
+                    <div>
+                        <span>Stock inicial</span>
+                        <span>{{ producto.stock_inicial }}</span>
+                    </div>
+                    <div>
+                        <span>Stock actual</span>
+                        <span>{{ producto.stock_actual }}</span>
+                    </div>
+                    <div>
+                        <span>beneficio asociado</span>
+                        <span>{{ producto.beneficio.nombre }}</span>
+                    </div>
+                </div>
+
+                <div>
+                    <a href="{{ path('producto_lista_admin') }}">
+                        Volver al listado
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+    
+    </body>
 
 {% endblock %}

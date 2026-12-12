@@ -15,33 +15,38 @@ class VentaService
 
     public function obtenerVentaPorUsuarioConDetalles(int $usuarioId): array
     {
-        return $this->ventaRepository->findByUsuarioWithDetalles($usuarioId);
+        return $this->ventaRepository->findVentaByUsuarioConDetalles($usuarioId);
+    }
+
+     public function obtenerVentaPorCreador(int $creadorId): array
+    {
+        return $this->ventaRepository->findVentaByCreador($creadorId);
     }
 
     public function obtenerVentaPorBeneficio(int $beneficioId): array
     {
-        return $this->ventaRepository->findByBeneficioConRelaciones($beneficioId);
+        return $this->ventaRepository->findVentaByBeneficioConRelaciones($beneficioId);
     }
 
     public function obtenerVentaDelDia(?\DateTimeImmutable $fecha = null): array
     {
         $fechaConsulta = $fecha ?? new \DateTimeImmutable();
 
-        return $this->ventaRepository->findVentasDelDia($fechaConsulta);
+        return $this->ventaRepository->findVentaDelDia($fechaConsulta);
     }
 
     public function obtenerVentaDelDiaByUsuario(int $usuarioId, ?\DateTimeImmutable $fecha = null): array
     {
         $fechaConsulta = $fecha ?? new \DateTimeImmutable();
 
-        return $this->ventaRepository->findVentasDelDia($usuarioId, $fechaConsulta);
+        return $this->ventaRepository->findVentaDelDiaByUsuario($usuarioId, $fechaConsulta);
     }
 
     public function obtenerVentaDelDiaByBeneficio(int $beneficioId, ?\DateTimeImmutable $fecha = null): array
     {
         $fechaConsulta = $fecha ?? new \DateTimeImmutable();
         
-        return $this->ventaRepository->findVentasDelDia($beneficioId, $fechaConsulta);
+        return $this->ventaRepository->findVentaDelDiaByBeneficio($beneficioId, $fechaConsulta);
     }
 
     public function obtenerVentaPorId(int $ventaId): Venta

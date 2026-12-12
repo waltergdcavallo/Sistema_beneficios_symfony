@@ -1,0 +1,62 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Producto{% endblock %}
+
+{% block body %}
+    <body class="detalle-admin">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <h1>{{ producto.nombre }}</h1>
+
+                <div>
+                    <div>
+                        {% if producto.beneficio.imagen %}
+                            <img src="{{ asset(producto.beneficio.imagen) }}" alt="Imagen de {{ producto.beneficio.nombre }}">
+                        {% else %}
+                            <img src="{{ asset('images/default-beneficio.png') }}">
+                        {% endif %}
+                    </div>
+                    <div>
+                        <span>Nombre</span>
+                        <span>{{ beneficio.nombre }}</span>
+                    </div>
+                    <div>
+                        <span>Stock inicial</span>
+                        <span>{{ producto.stock_inicial }}</span>
+                    </div>
+                    <div>
+                        <span>Stock actual</span>
+                        <span>{{ producto.stock_actual }}</span>
+                    </div>
+                    <div>
+                        <span>beneficio asociado</span>
+                        <span>{{ producto.beneficio.nombre }}</span>
+                    </div>
+                </div>
+
+                <div>
+                    <a href="{{ path('producto_lista_super_admin') }}">
+                        Volver al listado
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+    
+    </body>
+
+{% endblock %}

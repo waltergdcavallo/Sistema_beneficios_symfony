@@ -1,0 +1,33 @@
+{% extends 'vendedor/layout.html.twig' %}
+
+{% block title %}Crear venta{% endblock %}
+
+{% block body %}
+
+    <body class="form-vendedor">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <div>
+
+        <h1>Crear venta</h1>
+
+        <a href="{{ path('venta_lista_vendedor') }}">Volver a la lista</a>
+
+    </div>
+
+    {{ include('shared/_form.html.twig') }}
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
+    
+{% endblock %}

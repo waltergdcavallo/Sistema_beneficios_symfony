@@ -33,6 +33,14 @@ class AdminVentaController extends AbstractBaseController
             'ventas' => $venta=$this->obtenerVentaPorUsuarioConDetalles($usuarioId),
         ]);
     }
+        #[Route('/venta/lista', name: 'venta_lista_admin')]
+    public function ventaListaAdmin(string $creador, VentaService $ventaService): Response
+    {
+        return $this->render('venta/lista.html.twig', [
+            'ventas' => $ventaService->obtenerVentaPorCreador($creador),
+        ]);
+    }
+
 
     #[Route('/venta/crear', name: 'venta_crear_admin', methods: ['GET', 'POST'])]
     public function ventaCrearAdmin(Request $request): Response

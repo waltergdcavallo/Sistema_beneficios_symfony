@@ -1,0 +1,486 @@
+@use '../abstracts' as abs;
+
+.lista-admin {
+    > section > div {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2.25rem 1.5rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        > div:first-child {
+            background-color: abs.$admin-acento;
+            border: 2px solid abs.$admin-secundario;
+            border-radius: 26px;
+            padding: 1.35rem 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 1.5rem;
+            box-shadow: 0 10px 24px rgba(abs.$admin-primario, 0.14);
+
+            > h1 {
+                margin: 0;
+                font-size: 1.65rem;
+                line-height: 1.25;
+                color: abs.$admin-primario;
+            }
+
+            > a {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.58rem 1.25rem;
+                border-radius: 999px;
+                background-color: abs.$admin-primario;
+                color: abs.$admin-fondo;
+                border: 1.5px solid abs.$admin-secundario;
+                font-size: 0.92rem;
+                font-weight: 700;
+                text-decoration: none;
+                box-shadow: 0 4px 12px rgba(abs.$admin-primario, 0.16);
+                transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+                &:hover {
+                    background-color: abs.$admin-fondo;
+                    color: abs.$admin-primario;
+                    border-color: abs.$admin-primario;
+                    transform: translateY(-2px);
+                }
+            }
+        }
+
+        > div:last-child {
+            background-color: abs.$admin-acento;
+            border: 2px solid abs.$admin-secundario;
+            border-radius: 26px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            box-shadow: 0 12px 26px rgba(abs.$admin-primario, 0.14);
+
+            > table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0 0.55rem;
+                color: abs.$admin-primario;
+
+                > thead > tr > th {
+                    background-color: abs.$admin-primario;
+                    color: abs.$admin-fondo;
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    letter-spacing: 0.03em;
+                    text-align: left;
+                    padding: 0.85rem 1.05rem;
+                    border-top: 1.5px solid abs.$admin-secundario;
+                    border-bottom: 1.5px solid abs.$admin-secundario;
+
+                    &:first-child {
+                        border-left: 1.5px solid abs.$admin-secundario;
+                        border-top-left-radius: 14px;
+                        border-bottom-left-radius: 14px;
+                    }
+
+                    &:last-child {
+                        border-right: 1.5px solid abs.$admin-secundario;
+                        border-top-right-radius: 14px;
+                        border-bottom-right-radius: 14px;
+                        text-align: center;
+                    }
+                }
+
+                > tbody > tr {
+                    transition: transform 0.2s ease;
+
+                    &:hover {
+                        transform: translateY(-1px);
+
+                        > td {
+                            border-color: abs.$admin-primario;
+                        }
+                    }
+
+                    > td {
+                        background-color: abs.$admin-fondo;
+                        color: abs.$admin-primario;
+                        font-size: 0.93rem;
+                        padding: 0.85rem 1.05rem;
+                        border-top: 1.5px solid abs.$admin-secundario;
+                        border-bottom: 1.5px solid abs.$admin-secundario;
+                        vertical-align: middle;
+
+                        &:first-child {
+                            border-left: 1.5px solid abs.$admin-secundario;
+                            border-top-left-radius: 14px;
+                            border-bottom-left-radius: 14px;
+                        }
+
+                        &:last-child {
+                            border-right: 1.5px solid abs.$admin-secundario;
+                            border-top-right-radius: 14px;
+                            border-bottom-right-radius: 14px;
+                            text-align: center;
+                        }
+
+                        &[colspan] {
+                            text-align: center;
+                            font-weight: 600;
+                            padding: 1.5rem 1rem;
+                            border-radius: 14px;
+                            border: 1.5px solid abs.$admin-secundario;
+                        }
+
+                        > span {
+                            display: inline-flex;
+                            align-items: center;
+                            padding: 0.32rem 0.85rem;
+                            border-radius: 999px;
+                            background-color: abs.$admin-acento;
+                            color: abs.$admin-primario;
+                            border: 1px solid abs.$admin-secundario;
+                            font-size: 0.82rem;
+                            font-weight: 700;
+                        }
+
+                        > a {
+                            display: inline-flex;
+                            align-items: center;
+                            padding: 0.42rem 0.95rem;
+                            border-radius: 999px;
+                            background-color: abs.$admin-primario;
+                            color: abs.$admin-fondo;
+                            border: 1.5px solid abs.$admin-secundario;
+                            font-size: 0.85rem;
+                            font-weight: 700;
+                            text-decoration: none;
+                            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+                            &:hover {
+                                background-color: abs.$admin-fondo;
+                                color: abs.$admin-primario;
+                                border-color: abs.$admin-primario;
+                                transform: translateY(-1px);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        > section > div {
+            padding: 1.5rem 1rem 2.25rem;
+
+            > div:first-child {
+                padding: 1.2rem 1.25rem;
+                border-radius: 20px;
+            }
+
+            > div:last-child {
+                padding: 0.9rem;
+                border-radius: 20px;
+            }
+        }
+    }
+}
+
+
+.lista-super-admin {
+    > section > div {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2.25rem 1.5rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        > div {
+            background-color: abs.$super-admin-acento;
+            border: 2px solid abs.$super-admin-secundario;
+            border-radius: 26px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            box-shadow: 0 12px 26px rgba(abs.$super-admin-primario, 0.14);
+
+            > table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0 0.55rem;
+                color: abs.$super-admin-primario;
+
+                > thead > tr > th {
+                    background-color: abs.$super-admin-primario;
+                    color: abs.$super-admin-fondo;
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    letter-spacing: 0.03em;
+                    text-align: left;
+                    padding: 0.85rem 1.05rem;
+                    border-top: 1.5px solid abs.$super-admin-secundario;
+                    border-bottom: 1.5px solid abs.$super-admin-secundario;
+
+                    &:first-child {
+                        border-left: 1.5px solid abs.$super-admin-secundario;
+                        border-top-left-radius: 14px;
+                        border-bottom-left-radius: 14px;
+                    }
+
+                    &:last-child {
+                        border-right: 1.5px solid abs.$super-admin-secundario;
+                        border-top-right-radius: 14px;
+                        border-bottom-right-radius: 14px;
+                        text-align: center;
+                    }
+                }
+
+                > tbody > tr {
+                    transition: transform 0.2s ease;
+
+                    &:hover {
+                        transform: translateY(-1px);
+
+                        > td {
+                            border-color: abs.$super-admin-primario;
+                        }
+                    }
+
+                    > td {
+                        background-color: abs.$super-admin-fondo;
+                        color: abs.$super-admin-primario;
+                        font-size: 0.93rem;
+                        padding: 0.85rem 1.05rem;
+                        border-top: 1.5px solid abs.$super-admin-secundario;
+                        border-bottom: 1.5px solid abs.$super-admin-secundario;
+                        vertical-align: middle;
+
+                        &:first-child {
+                            border-left: 1.5px solid abs.$super-admin-secundario;
+                            border-top-left-radius: 14px;
+                            border-bottom-left-radius: 14px;
+                        }
+
+                        &:last-child {
+                            border-right: 1.5px solid abs.$super-admin-secundario;
+                            border-top-right-radius: 14px;
+                            border-bottom-right-radius: 14px;
+                            text-align: center;
+                        }
+
+                        &[colspan] {
+                            text-align: center;
+                            font-weight: 600;
+                            padding: 1.5rem 1rem;
+                            border-radius: 14px;
+                            border: 1.5px solid abs.$super-admin-secundario;
+                        }
+
+                        > img {
+                            width: 56px;
+                            height: 56px;
+                            border-radius: 12px;
+                            object-fit: cover;
+                            border: 1.5px solid abs.$super-admin-secundario;
+                            background-color: abs.$super-admin-acento;
+                            display: block;
+                        }
+
+                        > span {
+                            display: inline-flex;
+                            align-items: center;
+                            padding: 0.32rem 0.85rem;
+                            border-radius: 999px;
+                            background-color: abs.$super-admin-acento;
+                            color: abs.$super-admin-primario;
+                            border: 1px solid abs.$super-admin-secundario;
+                            font-size: 0.82rem;
+                            font-weight: 700;
+                        }
+
+                        > a {
+                            display: inline-flex;
+                            align-items: center;
+                            padding: 0.42rem 0.95rem;
+                            border-radius: 999px;
+                            background-color: abs.$super-admin-primario;
+                            color: abs.$super-admin-fondo;
+                            border: 1.5px solid abs.$super-admin-secundario;
+                            font-size: 0.85rem;
+                            font-weight: 700;
+                            text-decoration: none;
+                            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+                            &:hover {
+                                background-color: abs.$super-admin-fondo;
+                                color: abs.$super-admin-primario;
+                                border-color: abs.$super-admin-primario;
+                                transform: translateY(-1px);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        > section > div {
+            padding: 1.5rem 1rem 2.25rem;
+
+            > div {
+                padding: 0.9rem;
+                border-radius: 20px;
+            }
+        }
+    }
+}
+
+.lista-vendedor {
+    > section > div {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2.25rem 1.5rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        > div {
+            background-color: abs.$vendedor-acento;
+            border: 2px solid abs.$vendedor-secundario;
+            border-radius: 26px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            box-shadow: 0 12px 26px rgba(abs.$vendedor-primario, 0.14);
+
+            > table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0 0.55rem;
+                color: abs.$vendedor-primario;
+
+                > thead > tr > th {
+                    background-color: abs.$vendedor-primario;
+                    color: abs.$vendedor-fondo;
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    letter-spacing: 0.03em;
+                    text-align: left;
+                    padding: 0.85rem 1.05rem;
+                    border-top: 1.5px solid abs.$vendedor-secundario;
+                    border-bottom: 1.5px solid abs.$vendedor-secundario;
+
+                    &:first-child {
+                        border-left: 1.5px solid abs.$vendedor-secundario;
+                        border-top-left-radius: 14px;
+                        border-bottom-left-radius: 14px;
+                    }
+
+                    &:last-child {
+                        border-right: 1.5px solid abs.$vendedor-secundario;
+                        border-top-right-radius: 14px;
+                        border-bottom-right-radius: 14px;
+                        text-align: center;
+                    }
+                }
+
+                > tbody > tr {
+                    transition: transform 0.2s ease;
+
+                    &:hover {
+                        transform: translateY(-1px);
+
+                        > td {
+                            border-color: abs.$vendedor-primario;
+                        }
+                    }
+
+                    > td {
+                        background-color: abs.$vendedor-fondo;
+                        color: abs.$vendedor-primario;
+                        font-size: 0.93rem;
+                        padding: 0.85rem 1.05rem;
+                        border-top: 1.5px solid abs.$vendedor-secundario;
+                        border-bottom: 1.5px solid abs.$vendedor-secundario;
+                        vertical-align: middle;
+
+                        &:first-child {
+                            border-left: 1.5px solid abs.$vendedor-secundario;
+                            border-top-left-radius: 14px;
+                            border-bottom-left-radius: 14px;
+                        }
+
+                        &:last-child {
+                            border-right: 1.5px solid abs.$vendedor-secundario;
+                            border-top-right-radius: 14px;
+                            border-bottom-right-radius: 14px;
+                            text-align: center;
+                        }
+
+                        &[colspan] {
+                            text-align: center;
+                            font-weight: 600;
+                            padding: 1.5rem 1rem;
+                            border-radius: 14px;
+                            border: 1.5px solid abs.$vendedor-secundario;
+                        }
+
+                        > img {
+                            width: 56px;
+                            height: 56px;
+                            border-radius: 12px;
+                            object-fit: cover;
+                            border: 1.5px solid abs.$vendedor-secundario;
+                            background-color: abs.$vendedor-acento;
+                            display: block;
+                        }
+
+                        > span {
+                            display: inline-flex;
+                            align-items: center;
+                            padding: 0.32rem 0.85rem;
+                            border-radius: 999px;
+                            background-color: abs.$vendedor-acento;
+                            color: abs.$vendedor-primario;
+                            border: 1px solid abs.$vendedor-secundario;
+                            font-size: 0.82rem;
+                            font-weight: 700;
+                        }
+
+                        > a {
+                            display: inline-flex;
+                            align-items: center;
+                            padding: 0.42rem 0.95rem;
+                            border-radius: 999px;
+                            background-color: abs.$vendedor-primario;
+                            color: abs.$vendedor-fondo;
+                            border: 1.5px solid abs.$vendedor-secundario;
+                            font-size: 0.85rem;
+                            font-weight: 700;
+                            text-decoration: none;
+                            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+                            &:hover {
+                                background-color: abs.$vendedor-fondo;
+                                color: abs.$vendedor-primario;
+                                border-color: abs.$vendedor-primario;
+                                transform: translateY(-1px);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        > section > div {
+            padding: 1.5rem 1rem 2.25rem;
+
+            > div {
+                padding: 0.9rem;
+                border-radius: 20px;
+            }
+        }
+    }
+}

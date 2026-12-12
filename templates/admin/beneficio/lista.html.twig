@@ -2,49 +2,77 @@
 
 {% block title %}Listado de mis beneficios{% endblock %}
 
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
-
-{% block messages %}
-    {{ parent() }}
-{% endblock %}
-
 {% block body %}
-    <h1>Beneficios</h1>
 
-    <a href="{{ path('app_beneficio_crear') }}">Crear beneficio</a>
+    <body class="lista-admin">
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Imagen</th>
-                <th>Nombre</th>
-                <th>Fecha de inicio</th>
-                <th>Fecha de fin</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for beneficio in Beneficios %}
-            <tr>
-                <td>{{ beneficio.imagen }}</td>
-                <td>{{ beneficio.Nombre }}</td>
-                <td>{{ beneficio.Fecha_inicio }}</td>
-                <td>{{ beneficio.Fecha_fin }}</td>
-                <td>{{ beneficio.Estado }}</td>
-                <td>
-                    <a href="{{ path('app_beneficio_detalle_admin', {'id': beneficio.id}) }}">Ver</a>
-                    <a href="{{ path('app_beneficio_editar_admin', {'id': beneficio.id}) }}">Editar</a>
-                    <a href="{{ path('app_historial_lista_beneficio_admin', {'id': usuario.id}) }}">Anotados</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="11">No existen beneficios</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+    
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <h1>Listado de beneficios</h1>
+                <a href="{{ path('beneficio_crear_admin') }}">
+                    Nuevo beneficio
+                </a>
+            </div>
+
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Fecha de inicio</th>
+                            <th>Creador</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for beneficio in beneficios %}
+                            <tr>
+                                <td>{% if beneficio.imagen %}
+                                        <img src="{{ asset(beneficio.imagen) }}" alt="Imagen de {{ beneficio.nombre }}">
+                                    {% else %}
+                                        <img src="{{ asset('images/default-beneficio.png') }}">
+                                    {% endif %}
+                                </td>
+                                <td>{{ beneficio.nombre }}</td>
+                                <td>{{ beneficio.fecha_inicio }}</td>
+                                <td>{{ beneficio.creador }}</td>
+                                <td>
+                                    <span>
+                                        {{ beneficio.estado.value }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ path('beneficio_detalle_admin', {beneficioId: beneficio.id}) }}">
+                                        Ver detalle
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6">No hay registros cargados.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
 {% endblock %}
+

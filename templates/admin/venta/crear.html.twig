@@ -2,18 +2,32 @@
 
 {% block title %}Crear venta{% endblock %}
 
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
-
-{% block messages %}
-    {{ parent() }}
-{% endblock %}
-
 {% block body %}
-    <h1>Crear venta</h1>
 
-    {{ include('admin/venta/_form.html.twig') }}
+    <body class="form-admin">
 
-    <a href="{{ path('app_venta_beneficio_lista_admin') }}">Volver a la lista</a>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <div>
+
+        <h1>Crear venta</h1>
+
+        <a href="{{ path('venta_lista_admin') }}">Volver a la lista</a>
+
+    </div>
+
+    {{ include('shared/_form.html.twig') }}
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
+    
 {% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'vendedor/layout.html.twig' %}
+
+{% block title %}Editar Perfil{% endblock %}
+
+{% block body %}
+
+    <body class="form-vendedor">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <div>
+
+        <h1>Editar Perfil</h1>
+
+        <a href="{{ path('inicio_vendedor') }}" class="button-confirm">Volver a la inicio</a>
+
+    </div>
+
+    {{ include('shared/_form.html.twig', {'button_label': 'Update'}) }}
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
+
+{% endblock %}

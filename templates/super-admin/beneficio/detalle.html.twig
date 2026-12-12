@@ -1,0 +1,63 @@
+{% extends 'super-admin/layout.html.twig' %}
+
+{% block title %}Beneficio{% endblock %}
+
+{% block body %}
+    <body class="detalle-super-admin">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+    
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <h1>{{ beneficio.nombre }}</h1>
+
+                <div>
+                    <div>
+                        <span>id</span>
+                        <span>{{ beneficio.id }}</span>
+                    </div>
+                    <div>
+                        <span>Producto</span>
+                        <span>{{ beneficio.producto.nombre }}</span>
+                    </div>
+                    <div>
+                        <span>Fecha de inicio</span>
+                        <span>{{ beneficio.fecha_inicio }}</span>
+                    </div>
+                    <div>
+                        <span>Fecha de fin</span>
+                        <span>{{ beneficio.fecha_fin }}</span>
+                    </div>
+                    <div>
+                        <span>Estado</span>
+                        <span>{{ beneficio.estado.value }}</span>
+                    </div>
+                    <div>
+                        <span>Descripción</span>
+                        <span>{{ beneficio.descripcion }}</span>
+                    </div>
+                </div>
+
+                <div>
+                    <a href="{{ path('beneficio_lista_super_admin') }}">
+                        Volver al listado
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+    
+    </body>
+
+{% endblock %}

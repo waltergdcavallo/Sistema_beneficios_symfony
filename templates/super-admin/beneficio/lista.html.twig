@@ -1,20 +1,71 @@
 {% extends 'super-admin/layout.html.twig' %}
 
-{% block title %}Hello BeneficioController!{% endblock %}
+{% block title %}Listado de beneficios{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <body class="lista-super-admin">
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/xampp/htdocs/Sistema_beneficios_symfony/src/Controller/BeneficioController.php</code></li>
-        <li>Your template at <code>C:/xampp/htdocs/Sistema_beneficios_symfony/templates/beneficio/index.html.twig</code></li>
-    </ul>
-</div>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Fecha de inicio</th>
+                            <th>Creador</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for beneficio in beneficios %}
+                            <tr>
+                                <td>
+                                    {% if beneficio.imagen %}
+                                        <img src="{{ asset(beneficio.imagen) }}" alt="Imagen de {{ beneficio.nombre }}">
+                                    {% else %}
+                                        <img src="{{ asset('images/default-beneficio.png') }}">
+                                    {% endif %}
+                                </td>
+                                <td>{{ beneficio.nombre }}</td>
+                                <td>{{ beneficio.fecha_inicio }}</td>
+                                <td>{{ beneficio.creador }}</td>
+                                <td>
+                                    <span>
+                                        {{ beneficio.estado.value }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ path('beneficio_detalle_super_admin', {beneficioId: beneficio.id}) }}">
+                                        Ver detalle
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6">No hay registros cargados.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
 {% endblock %}

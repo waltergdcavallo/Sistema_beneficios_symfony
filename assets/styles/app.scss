@@ -1,7 +1,8 @@
 // add your SASS styles in this file
-@use 'abstracts' as abs;
-@use 'base';
-@use 'components';
-@use 'layout';
-@use 'pages';
-@use 'themes';
+@use 'abstracts/index' as abs;
+@use 'base/typography';
+@use 'base/base';
+@use 'components/buttons';
+@use 'layout/index' as layout;
+@use 'pages/inicio';
+@use 'themes/index' as font;

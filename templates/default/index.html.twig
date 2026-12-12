@@ -1,20 +1,76 @@
-{% extends '../base.html.twig' %}
+{% extends 'default/layout.html.twig' %}
 
-{% block title %}Hello DefaultController!{% endblock %}
+{% block title %}Inicio{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <body class="inicio-no-logueado">
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/xampp/htdocs/Sistema_beneficios_symfony/src/Controller/DefaultController.php</code></li>
-        <li>Your template at <code>C:/xampp/htdocs/Sistema_beneficios_symfony/templates/default/index.html.twig</code></li>
-    </ul>
-</div>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+        <div>
+            <div>
+                <div>
+                    <p>Plataforma de beneficios y ventas</p>
+                    <h1>
+                        Descubrí beneficios vigentes y gestioná promociones en un solo lugar
+                    </h1>
+                    <p>
+                        Accedé a descuentos exclusivos, consultá el estado de cada beneficio,
+                        revisá el historial de inscripciones y administrá el stock y las operaciones
+                        según tu rol dentro del sistema.
+                    </p>
+
+                    <div>
+                        <a href="{#{ path('app_login') }#}">
+                            Iniciar sesión
+                        </a>
+                        <a href="{#{ path('app_register') }#}">
+                            Solicitar acceso
+                        </a>
+                        <a href="#como-funciona">
+                            Cómo funciona
+                        </a>
+                    </div>
+                </div>
+
+                <div id="como-funciona">
+                    <h2>Qué ofrece el sistema</h2>
+
+                    <div>
+                        <div>
+                            <h3>Beneficios con vigencia y estado</h3>
+                            <p>
+                                Cada beneficio cuenta con fechas de inicio y fin, descripción detallada
+                                y estados claros como activo, pendiente o terminado.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Historial de inscripciones</h3>
+                            <p>
+                                Llevá un registro ordenado de los beneficios a los que te inscribiste
+                                y la fecha de inscripción, sin duplicados por usuario y beneficio.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Productos, stock y ventas</h3>
+                            <p>
+                                Controlá stock inicial y actual, montos, cantidades y el estado de pago
+                                o entrega de cada operación desde paneles adaptados a cada rol.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+{% block footer %}
+    {{ parent() }}
 {% endblock %}
+    </body>
+{% endblock %}
+
+

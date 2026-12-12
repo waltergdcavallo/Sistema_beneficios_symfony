@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block navbar %}
+    <nav class="navbar-no-logueado" aria-label="Navegación principal">
+        <div>
+            <a href="{{ path('app_default') }}">
+                Sistema de Beneficios
+            </a>
+
+            <div>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#beneficios">Beneficios</a>
+            </div>
+
+            <div>
+                <a href="{#{ path('app_login') }#}">
+                    Iniciar sesión
+                </a>
+
+                <a href="{#{ path('app_register') }#}">
+                    Registrarse
+                </a>
+            </div>
+        </div>
+    </nav>
+{% endblock %}
+
+{% block footer %}
+    <footer class="footer-no-logueado">
+        <div>
+            <div>
+                <span>Sistema de Beneficios</span>
+                <p>
+                    Gestión de beneficios, inscripciones, productos y ventas según el rol de cada usuario.
+                </p>
+            </div>
+            
+            <div>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="{#{ path('app_login') }#}">Iniciar sesión</a>
+                <a href="{#{ path('app_register') }#}">Solicitar acceso</a>
+            </div>
+    
+            <span>© {{ 'now'|date('Y') }} Sistema de Beneficios</span>
+        </div>
+    </footer>
+{% endblock %}

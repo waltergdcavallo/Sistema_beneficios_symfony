@@ -2,7 +2,7 @@
       action="{{ path(ruta_eliminar, { id: id }) }}"
       onsubmit="return confirm('{{ (mensaje_confirmacion ?? '¿Seguro que querés eliminar este registro?')|e('js') }}');">
     <input type="hidden" name="_token" value="{{ csrf_token(csrf_prefijo ~ id) }}">
-    <button type="submit" class="btn btn-sm btn-danger">
+    <button type="submit" class="button-cancel">
         {{ texto_boton ?? 'Eliminar' }}
     </button>
 </form>

@@ -1,0 +1,73 @@
+{% extends 'pendiente/layout.html.twig' %}
+
+{% block title %}Perfil{% endblock %}
+
+{% block body %}
+    <body class="detalle-pendiente">
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <h1>{{ usuario.nombre }}</h1>
+
+                <div>
+                    <div>
+                        <span>Foto</span>
+                        {% if usuario.foto %}
+                            <img src="{{ asset(usuario.foto) }}" alt="Foto de {{ usuario.nombre }}">
+                        {% else %}
+                            <span>Sin foto</span>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <span>Nombre</span>
+                        <span>{{ usuario.nombre }}</span>
+                    </div>
+                    <div>
+                        <span>Apellido</span>
+                        <span>{{ usuario.apellido }}</span>
+                    </div>
+                    <div>
+                        <span>DNI</span>
+                        <span>{{ usuario.dni }}</span>
+                    </div>
+                    <div>
+                        <span>Teléfono</span>
+                        <span>{{ usuario.telefono }}</span>
+                    </div>
+                    <div>
+                        <span>Email</span>
+                        <span>{{ usuario.email }}</span>
+                    </div>
+                    <div>
+                        <span>Dirección</span>
+                        <span>{{ usuario.direccion }}</span>
+                    </div>
+                    <div>
+                        <span>Rol</span>
+                        <span>{{ usuario.rol }}</span>
+                    </div>
+                </div>
+
+                <div>
+                    <a href="{{ path('inicio_pendiente') }}">
+                        Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
+{% endblock %}

@@ -2,18 +2,30 @@
 
 {% block title %}Crear beneficio{% endblock %}
 
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
-
-{% block messages %}
-    {{ parent() }}
-{% endblock %}
-
 {% block body %}
-    <h1>Crear beneficio</h1>
+
+    <body class="form-admin">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <div>
+
+        <h1>Crear beneficio</h1>
+        
+        <a href="{{ path('beneficio_lista_admin') }}">Volver a la lista</a>
+
+    </div>
 
     {{ include('shared/_form.html.twig') }}
 
-    <a href="{{ path('app_beneficio_lista_admin') }}">Volver a la lista</a>
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
 {% endblock %}

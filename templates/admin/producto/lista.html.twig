@@ -1,52 +1,70 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Producto index{% endblock %}
-
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
-
-{% block messages %}
-    {{ parent() }}
-{% endblock %}
+{% block title %}Listado de mis productos{% endblock %}
 
 {% block body %}
-    <h1>Producto index</h1>
 
-    <a href="{{ path('app_producto_crear_admin') }}">Crear producto</a>
+    <body class="lista-admin">
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nombre</th>
-                <th>Precio</th>
-                <th>Stock inicial</th>
-                <th>Stock actual</th>
-                <th>Beneficio asociado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for producto in Productos %}
-            <tr>
-                <td>{{ producto.id }}</td>
-                <td>{{ producto.Nombre }}</td>
-                <td>{{ producto.Precio }}</td>
-                <td>{{ producto.Stock_Inicial }}</td>
-                <td>{{ producto.Stock_Actual }}</td>
-                <td>{{ producto.Beneficio.Nombre }}</td>
-                <td>
-                    <a href="{{ path('app_producto_detalle_admin', {'id': producto.id}) }}">Ver</a>
-                    <a href="{{ path('app_producto_editar_admin', {'id': producto.id}) }}">Editar</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="6">No existen productos</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+    
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
 
+    <section>
+        <div>
+            <div>
+                <h1>Listado de productos</h1>
+                <a href="{{ path('producto_crear_admin') }}">
+                    Nuevo producto
+                </a>
+            </div>
+
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Stock actual</th>
+                            <th>Beneficio asociado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for producto in productos %}
+                            <tr>
+                                <td>{{ producto.nombre }}</td>
+                                <td>{{ producto.precio }}</td>
+                                <td>{{ producto.stock_actual }}</td>
+                                <td>{{ producto.beneficio.nombre }}</td>
+                                <td>
+                                    <a href="{{ path('producto_detalle_admin', {beneficioId: beneficio.id}) }}">
+                                        Ver detalle
+                                    </a>
+                                    <a href="{{ path('producto_beneficio_detalle_admin', {beneficioId: beneficio.id}) }}">
+                                        Ver beneficio
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6">No hay registros cargados.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
 {% endblock %}
+

@@ -8,9 +8,11 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UsuarioRepository::class)]
-class Usuario
+class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -31,7 +33,7 @@ class Usuario
     private ?int $Dni = null;
 
     #[ORM\Column]
-    private ?int $Telefono = null;
+    private ?string $Telefono = null;
 
     #[Assert\NotBlank(message: 'El email es obligatorio.', groups: ['crear', 'editar'])]
     #[Assert\Email(message: 'Ingresá un email válido.', groups: ['crear', 'editar'])]
@@ -44,10 +46,10 @@ class Usuario
     #[Assert\NotBlank(message: 'La contraseña es obligatoria.', groups: ['crear'])]
     #[Assert\Length(min: 8, groups: ['crear'])]
     #[ORM\Column(length: 255)]
-    private ?string $Contraseña = null;
+    private ?string $Password = null;
 
     #[ORM\Column(enumType: UserRole::class)]
-    private ?UserRole $Rol = null;
+    private ?UserRole $Roles = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $Foto = null;
@@ -111,12 +113,12 @@ class Usuario
         return $this;
     }
 
-    public function getTelefono(): ?int
+    public function getTelefono(): ?string
     {
         return $this->Telefono;
     }
 
-    public function setTelefono(int $Telefono): static
+    public function setTelefono(string $Telefono): static
     {
         $this->Telefono = $Telefono;
 
@@ -147,28 +149,41 @@ class Usuario
         return $this;
     }
 
-    public function getContraseña(): ?string
+    public function getPassword(): ?string
     {
-        return $this->Contraseña;
+        return $this->Password;
     }
 
-    public function setContraseña(string $Contraseña): static
+    public function setPassword(string $Password): static
     {
-        $this->Contraseña = $Contraseña;
+        $this->Password = $Password;
 
         return $this;
     }
 
-    public function getRol(): ?UserRole
+    public function getRoleEnum(): ?UserRole
     {
-        return $this->Rol;
+        return $this->Roles;
     }
 
-    public function setRol(UserRole $Rol): static
+    public function setRoles(UserRole $Roles): static
     {
-        $this->Rol = $Rol;
+        $this->Roles = $Roles;
 
         return $this;
+    }
+
+    public function getRoles(): array
+    {
+        $roles = [];
+
+        if ($this->Roles !== null) {
+            $roles[] = $this->Roles->value;
+        }
+
+        $roles[] = 'ROLE_USER';
+
+        return array_values(array_unique($roles));
     }
 
     public function getFoto(): ?string
@@ -246,5 +261,15 @@ class Usuario
     public function getNombreYApellido(): string
     {
         return $this->nombre." ".$this->apellido;
+    }
+
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;
+    }
+
+    public function eraseCredentials(): void
+    {
+
     }
 }

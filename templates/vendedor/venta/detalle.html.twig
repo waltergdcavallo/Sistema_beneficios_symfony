@@ -1,0 +1,63 @@
+{% extends 'vendedor/layout.html.twig' %}
+
+{% block title %}Venta{% endblock %}
+
+{% block body %}
+    <body class="detalle-vendedor">
+    
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <h1>Venta</h1>
+                <div>
+                    <div>
+                        <span>Monto</span>
+                        <span>{{ venta.monto }}</span>
+                    </div>
+                    <div>
+                        <span>Cantidad</span>
+                        <span>{{ venta.cantidad }}</span>
+                    </div>
+                    <div>
+                        <span>Fecha de la venta</span>
+                        <span>{{ venta.fecha_venta }}</span>
+                    </div>
+                    <h1>Detalles</h1>
+                    <div>
+                        <span>Producto relacionado</span>
+                        <span>{{ venta.detalle.producto.nombre }}</span>
+                    </div>
+                    <div>
+                        <span>Entregado</span>
+                        <span>{{ venta.detalle.entregado }}</span>
+                    </div>
+                    <div>
+                        <span>Pagado</span>
+                        <span>{{ venta.detalle.pagado }}</span>
+                    </div>
+                </div>
+
+                <div>
+                    <a href="{{ path('venta_lista_vendedor') }}">
+                        Volver al listado
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+    
+    </body>
+
+{% endblock %}
