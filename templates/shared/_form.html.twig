@@ -2,11 +2,12 @@
     <div>
         {{ form_start(form) }}
             <div>
+                {{ form_errors(form) }}
                 {{ form_widget(form) }}
             </div>
             <div>
-                <button class="button-confirm">{{ button_label|default('Guardar') }}</button>
+                <button type="submit" class="button-confirm">{{ button_label|default('Guardar') }}</button>
             </div>
-        {{ form_end(form) }}
+         {{ form_end(form, { render_rest: false }) }}
     </div>
 </section>

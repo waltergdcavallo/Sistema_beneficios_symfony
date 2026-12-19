@@ -1,0 +1,127 @@
+{% extends 'default/layout.html.twig' %}
+
+{% block title %}Información del sistema{% endblock %}
+
+{% block body %}
+    <div class="inicio-no-logueado">
+        {% block navbar %}
+            {{ parent() }}
+        {% endblock %}
+
+        <div>
+            <div>
+                <div>
+                    <p>Guía general del sistema</p>
+                    <h1>
+                        Información sobre beneficios, productos, ventas, roles y validaciones
+                    </h1>
+                    <p>
+                        Esta sección reúne el funcionamiento general de la plataforma: vigencia y
+                        estados de beneficios, historial de inscripciones, stock de productos,
+                        registro y detalle de ventas, niveles de rol y validación de cuentas
+                        pendientes por parte de administración.
+                    </p>
+                </div>
+
+                {#<img src="{{ asset('images/branding/imagen-no-logueado.png') }}" alt="Equipo armando piezas del sistema">#}
+
+                <div>
+                    <h2>Módulos y datos principales</h2>
+
+                    <div>
+                        <div>
+                            <h3>Beneficios</h3>
+                            <p>
+                                Contienen descripción, fechas de inicio y fin, y estado actual
+                                (activo, pendiente o terminado) para identificar promociones vigentes
+                                y cerradas.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Historial de inscripciones a beneficios</h3>
+                            <p>
+                                Registra la inscripción de cada usuario a un beneficio y su fecha,
+                                conservando el historial ordenado y evitando duplicados para el
+                                mismo usuario y beneficio.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Productos y control de stock</h3>
+                            <p>
+                                Administra el catálogo de productos con seguimiento de stock inicial
+                                y stock actual para reflejar las unidades disponibles en cada
+                                momento.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Ventas y detalle de ventas</h3>
+                            <p>
+                                Registra operaciones con fecha, montos, cantidades y estados de pago
+                                o entrega, vinculadas a su detalle para revisar cada ítem incluido
+                                en la venta.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Roles del sistema</h3>
+                            <p>
+                                Define los permisos y vistas disponibles según el rol asignado
+                                (super admin, admin, vendedor o usuario pendiente) para separar
+                                gestión, operación y consulta.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Proceso de espera y validación de admin</h3>
+                            <p>
+                                Tras registrarse, la cuenta permanece en espera hasta que un
+                                administrador revisa la solicitud, valida el perfil y asigna el rol
+                                o estado habilitado para operar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2>Detalle del flujo operativo</h2>
+
+                    <div>
+                        <div>
+                            <h3>Espera y validación administrativa</h3>
+                            <p>
+                                Los usuarios nuevos quedan pendientes de aprobación hasta que un
+                                administrador valida su cuenta y define su rol antes de habilitar el
+                                acceso operativo.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Inscripciones y vigencia</h3>
+                            <p>
+                                Los beneficios se consultan según su vigencia y estado, permitiendo
+                                registrar la adhesión del usuario con fecha y consultar su
+                                historial sin registros repetidos.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Ventas, stock y detalle</h3>
+                            <p>
+                                Cada venta asocia sus productos y cantidades en el detalle de la
+                                operación, actualiza el stock vigente frente al stock inicial y
+                                conserva el estado de pago o entrega.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% block footer %}
+            {{ parent() }}
+        {% endblock %}
+    </div>
+{% endblock %}

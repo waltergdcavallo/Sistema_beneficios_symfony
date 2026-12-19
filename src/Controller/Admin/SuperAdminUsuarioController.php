@@ -1,30 +1,53 @@
 <?php
 
-namespace App\Admin\Controller;
+namespace App\Controller\Admin;
 
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Service\UsuarioService;
+use App\Form\UsuarioType;
+use Symfony\Component\HttpFoundation\Request;
+use App\Entity\Usuario;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\String\Slugger\SluggerInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route('/super-admin')]
+#[IsGranted('IS_AUTHENTICATED_FULLY')]
 #[IsGranted('ROLE_SUPER_ADMIN')]
+#[Route('/super-admin')]
 class SuperAdminUsuarioController extends AbstractController
 {
     public function __construct(
-        private UsuarioService $usuarioService
+        private UsuarioService $usuarioService,
+        private readonly PaginatorInterface $paginator
     ) {}
 
-    #[Route('/usuarios/listar', name: 'super_admin_usuarios', methods: ['GET'])]
-    public function usuarios(): Response
+    #[Route('/inicio', name: 'inicio_super_admin')]
+    public function inicio(): Response
     {
-        return $this->render('super_admin/usuario/listar.html.twig', [
-            'usuarios' => $this->usuarioService->obtenerUsuarios(),
+        return $this->render('super-admin/inicio.html.twig');
+    }
+
+    #[Route('/usuarios/listar', name: 'usuario_lista_super_admin', methods: ['GET'])]
+    public function usuarios(
+        Request $request
+    ): Response
+    {
+        $queryOrItems = $this->usuarioService->obtenerUsuarios();
+
+        $usuarios = $this->paginator->paginate(
+            $queryOrItems,
+            $request->query->getInt('page', 1),
+            5
+        );
+        return $this->render('super-admin/usuario/lista.html.twig', [
+            'usuarios' => $usuarios,
         ]);
     }
 
-    #[Route('/superadmin/usuario/{id}/eliminar', name: 'super_admin_usuario_eliminar', methods: ['POST'])]
+    #[Route('/superadmin/usuario/{id}/eliminar', name: 'usuario_eliminar_super_admin', methods: ['POST'])]
     public function eliminar(Request $request, Usuario $usuario): Response
     {
         $token = (string) $request->request->get('_token');
@@ -44,5 +67,118 @@ class SuperAdminUsuarioController extends AbstractController
         }
 
         return $this->redirectToRoute('inicio');
+    }
+
+    #[Route('usuario/detalle', name: 'perfil_super_admin')]
+    public function perfilSuperAdmin(): Response
+    {
+        /** @var Usuario|null $usuario */
+        $usuario = $this->getUser();
+
+        if (!$usuario instanceof Usuario) {
+            throw $this->createAccessDeniedException();
+        }
+
+        return $this->render('super-admin/usuario/detalle.html.twig', [
+            'usuario' => $usuario,
+        ]);
+    }
+
+    #[Route('/usuario/editar', name: 'perfil_editar_super_admin', methods: ['GET', 'POST'])]
+    public function usuarioEditarVendedor(Request $request, SluggerInterface $slugger): Response
+    {
+        /** @var Usuario|null $usuario */
+        $usuario = $this->getUser();
+
+        if (!$usuario instanceof Usuario) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $fotoActual = $usuario->getFoto();
+
+        $form = $this->createForm(UsuarioType::class, $usuario, [
+            'es_edicion' => true,
+        ]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            /** @var UploadedFile|null $fotoFile */
+            $fotoFile = $form->has('Foto') ? $form->get('Foto')->getData() : null;
+
+            if ($fotoFile) {
+                $originalFilename = pathinfo($fotoFile->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = $slugger->slug($originalFilename);
+                $newFilename =$safeFilename . '-' . uniqid() . '.' . $fotoFile->guessExtension();
+
+                try {
+                    $fotoFile->move(
+                        $this->getParameter('fotos_directory'),
+                        $newFilename
+                    );
+                    $usuario->setFoto('uploads/foto/' . $newFilename);
+                } catch (FileException $e) {
+                    $this->addFlash('error', 'No se pudo subir la nueva foto: ' . $e->getMessage());
+
+                    return $this->render('super-admin/usuario/editar.html.twig', [
+                        'form' => $form->createView(),
+                        'usuario' => $usuario,
+                    ]);
+                }
+            } else {
+                $usuario->setFoto($fotoActual);
+            }
+
+            $plainPassword = $form->get('plainPassword')->getData();
+
+            try {
+                $this->usuarioService->editar($usuario, is_string($plainPassword) ? $plainPassword : null);
+
+                $this->addFlash('success', 'Usuario actualizado correctamente.');
+
+                return $this->redirectToRoute('perfil_super_admin');
+            } catch (\DomainException $e) {
+                $this->addFlash('error', $e->getMessage());
+            }
+        }
+
+        return $this->render('super-admin/usuario/editar.html.twig', [
+            'form' => $form->createView(),
+            'usuario' => $usuario,
+        ]);
+    }
+
+    private const FOTO_POR_DEFECTO = 'images/default/superadmin/avatar-super-admin.png';
+
+    #[Route('/usuario/editar/foto-default', name: 'usuario_borrar_foto_super_admin', methods: ['POST'])]
+    public function usuarioBorrarFotoSuperAdmin(Request $request, Filesystem $filesystem): Response
+    {
+        /** @var Usuario|null $usuario */
+        $usuario = $this->getUser();
+
+        if (!$usuario instanceof Usuario) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$this->isCsrfTokenValid('foto_defecto_' . $usuario->getId(), (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Token CSRF inválido.');
+        }
+
+        $fotoActual = $usuario->getFoto();
+
+        if ($fotoActual && $fotoActual !== self::FOTO_POR_DEFECTO) {
+            $rutaAbsoluta = $this->getParameter('kernel.project_dir') . '/public/' . ltrim($fotoActual, '/');
+
+            if ($filesystem->exists($rutaAbsoluta)) {
+                $filesystem->remove($rutaAbsoluta);
+            }
+        }
+
+        $usuario->setFoto(self::FOTO_POR_DEFECTO);
+        $this->usuarioService->editar($usuario);
+
+        $this->addFlash('success', 'Se restableció la foto por defecto.');
+
+        return $this->redirectToRoute('perfil_super_admin');
     }
 }

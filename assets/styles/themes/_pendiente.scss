@@ -1,1 +1,168 @@
-@use '../abstracts/variables' as abs;
+@use '../abstracts' as abs;
+
+.inicio-pendiente {
+    background-color: abs.$pendiente-fondo;
+    color: abs.$pendiente-primario;
+    overflow-x: clip;
+
+    > div > div {
+        position: relative;
+        padding: 2.5rem 1.5rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    > div > div > div:first-child {
+        position: relative;
+        z-index: 1;
+        background-color: abs.$pendiente-acento;
+        border: 2px solid abs.$pendiente-secundario;
+        padding: 2.5rem 2rem;
+        display: flex;
+        border: 2px solid abs.$pendiente-secundario;
+        border-radius: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.15rem;
+
+        > p:first-child {
+            margin: 0;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            background-color: abs.$pendiente-fondo;
+            color: abs.$pendiente-primario;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        > h1 {
+            margin: 0;
+            max-width: 24ch;
+            font-size: 2.1rem;
+            line-height: 1.18;
+            color: abs.$pendiente-primario;
+        }
+
+        > p:nth-child(3) {
+            margin: 0;
+            max-width: 65ch;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: abs.$pendiente-primario;
+        }
+
+        > div {
+            margin-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+
+            > a {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.6rem 1.25rem;
+                border-radius: 999px;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.95rem;
+                background-color: abs.$pendiente-fondo;
+                color: abs.$pendiente-primario;
+                border: 1.5px solid abs.$pendiente-secundario;
+                transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+                &:hover {
+                    transform: translateY(-2px);
+                    background-color: abs.$pendiente-primario;
+                    color: abs.$pendiente-fondo;
+                    border-color: abs.$pendiente-primario;
+                }
+
+                &:first-child {
+                    background-color: abs.$pendiente-primario;
+                    color: abs.$pendiente-fondo;
+                    border-color: abs.$pendiente-primario;
+
+                    &:hover {
+                        background-color: abs.$pendiente-secundario;
+                        border-color: abs.$pendiente-secundario;
+                        color: #162622;
+                    }
+                }
+            }
+        }
+    }
+
+    > div > div > div > img {
+        position: absolute;
+        top: -1rem;
+        right: 7rem;
+        z-index: 2;
+        width: clamp(260px, 36vw, 500px);
+        height: auto;
+        object-fit: contain;
+        pointer-events: none;
+        filter: drop-shadow(0 14px 24px rgba(abs.$no-logueado-primario, 0.22));
+    }
+
+    > div > div > div:nth-of-type(2) {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        max-width: 90%;
+        margin-top: 100px;
+        margin-bottom: 100px;
+
+        > h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: abs.$pendiente-primario;
+        }
+
+        > div {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+
+            > div {
+                background-color: abs.$pendiente-fondo;
+                border: 2px solid abs.$pendiente-primario;
+                border-radius: 24px;
+                padding: 1.5rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.65rem;
+
+                > h3 {
+                    margin: 0;
+                    font-size: 1.12rem;
+                    color: abs.$pendiente-primario;
+                }
+
+                > p {
+                    margin: 0;
+                    font-size: 0.94rem;
+                    line-height: 1.55;
+                    color: abs.$pendiente-primario;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 900px) {
+        > div > div > div:first-child {
+            padding-right: 2rem;
+        }
+
+        > div > div > img {
+            position: static;
+            align-self: flex-end;
+            width: clamp(190px, 60vw, 290px);
+            margin-top: -4.5rem;
+            margin-right: -0.5rem;
+            margin-bottom: -2rem;
+        }
+    }
+}

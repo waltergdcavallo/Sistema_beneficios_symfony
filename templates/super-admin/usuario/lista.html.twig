@@ -37,21 +37,27 @@
                     <tbody>
                         {% for usuario in usuarios %}
                             <tr>
-                                <td>
-                                    {% if usuario.imagen %}
-                                        <img src="{{ asset(usuario.imagen) }}" alt="Imagen de {{ usuario.nombre }}">
-                                    {% else %}
-                                        <img src="{{ asset('images/default-usuario.png') }}">
-                                    {% endif %}                                
-                                </td>
+                                <td><img src="{{ asset(usuario.foto) }}"></td>
                                 <td>{{ usuario.nombre }}</td>
                                 <td>{{ usuario.apellido }}</td>
                                 <td>{{ usuario.dni }}</td>
                                 <td>{{ usuario.telefono }}</td>
                                 <td>{{ usuario.email }}</td>
-                                <td>{{ usuario.rol }}</td>
                                 <td>
-                                    <a href="{{ path('usuario_detalle_super_admin', {usuarioId: usuario.id}) }}">
+                                {% for rol in usuario.roles %}
+                                    {% if rol == 'ROLE_ADMINISTRADOR' %}
+                                        Administrador
+                                    {% elseif rol == 'ROLE_VENDEDOR' %}
+                                        Vendedor
+                                    {% elseif rol == 'ROLE_SUPER_ADMIN' %}
+                                        Super Admin
+                                    {% elseif rol == 'ROLE_PENDIENTE' %}
+                                        Pendiente
+                                    {% endif %}
+                                {% endfor %}
+                                </td>
+                                <td>
+                                    <a href="{#{ path('usuario_detalle_super_admin', {usuarioId: usuario.id}) }#}">
                                         Ver usuario
                                     </a>
                                 </td>
@@ -63,6 +69,9 @@
                         {% endfor %}
                     </tbody>
                 </table>
+                <div class="paginacion">
+                    {{ knp_pagination_render(usuarios) }}
+                </div>
             </div>
         </div>
     </section>

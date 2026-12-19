@@ -17,11 +17,12 @@ class BeneficioRepository extends ServiceEntityRepository
         parent::__construct($registry, Beneficio::class);
     }
 
-    public function findBeneficiosAlfabeticamente(): Query
+    public function findBeneficiosAlfabeticamente(): array
     {
         return $this->createQueryBuilder('b')
-        ->orderBy('b.nombre', 'ASC')
-        ->getQuery();
+        ->orderBy('b.Nombre', 'ASC')
+        ->getQuery()
+        ->getResult();
     }
 
     public function findByProducto(int $productoId): array
@@ -52,11 +53,11 @@ class BeneficioRepository extends ServiceEntityRepository
     public function findByEstado(string $estado): array
     {
         return $this->createQueryBuilder('b')
-            ->andWhere('b.estado = :estado')
-            ->setParameter('estado', $estado)
-            ->orderBy('b.id', 'DESC')
-            ->getQuery()
-            ->getResult();
+        ->andWhere('b.Estado = :estado')
+        ->setParameter('estado', $estado)
+        ->orderBy('b.Fecha_inicio', 'DESC')
+        ->getQuery()
+        ->getResult();
     }
 
     public function findByVenta(int $ventaId): array
@@ -74,9 +75,34 @@ class BeneficioRepository extends ServiceEntityRepository
     public function findByCreador(string $creador): array
     {
         return $this->createQueryBuilder('b')
-            ->andWhere('b.creador LIKE :creador')
+            ->andWhere('b.Creador LIKE :creador')
             ->setParameter('creador', '%' . trim($creador) . '%')
-            ->orderBy('b.id', 'DESC')
+            ->orderBy('b.Fecha_inicio', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findDisponiblesSinProductoPorCreador(string $creador): array
+    {
+        return $this->createQueryBuilder('b')
+            ->leftJoin('App\Entity\Producto', 'p', 'WITH', 'p.Id_beneficio = b')
+            ->andWhere('b.Creador = :creador')
+            ->andWhere('p.id IS NULL')
+            ->setParameter('creador', trim($creador))
+            ->orderBy('b.Nombre', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findBeneficioWithMetricas(string $creador): array
+    {
+        return $this->createQueryBuilder('b')
+            ->leftJoin('b.Producto', 'p')
+            ->addSelect('p')
+            ->andWhere('b.Creador LIKE :creador')
+            ->andWhere('b.Estado = :estado')
+            ->setParameter('creador', '%' . trim($creador) . '%')
+            ->orderBy('b.Fecha_inicio', 'DESC')
             ->getQuery()
             ->getResult();
     }

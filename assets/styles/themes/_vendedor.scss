@@ -1,1 +1,168 @@
-@use '../abstracts/variables' as abs;
+@use '../abstracts' as abs;
+
+.inicio-vendedor {
+    background-color: abs.$vendedor-fondo;
+    color: abs.$vendedor-primario;
+    overflow-x: clip;
+
+    > div > div {
+        position: relative;
+        padding: 2.5rem 1.5rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    > div > div > div:first-child {
+        position: relative;
+        z-index: 1;
+        background-color: abs.$vendedor-acento;
+        border: 2px solid abs.$vendedor-secundario;
+        border-radius: 24px;
+        padding: 2.5rem 2rem;
+        padding-right: clamp(2rem, 38vw, 480px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.15rem;
+
+        > p:first-child {
+            margin: 0;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            background-color: abs.$vendedor-secundario;
+            color: #1c2217;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        > h1 {
+            margin: 0;
+            max-width: 24ch;
+            font-size: 2.1rem;
+            line-height: 1.18;
+            color: #f4f3df;
+        }
+
+        > p:nth-child(3) {
+            margin: 0;
+            max-width: 65ch;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ece9c4;
+        }
+
+        > div {
+            margin-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+
+            > a {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.6rem 1.25rem;
+                border-radius: 999px;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.95rem;
+                background-color: abs.$vendedor-secundario;
+                color: #1c2217;
+                border: 1.5px solid abs.$vendedor-primario;
+                transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+                &:hover {
+                    transform: translateY(-2px);
+                    background-color: abs.$vendedor-primario;
+                    color: #1c2217;
+                    border-color: abs.$vendedor-primario;
+                }
+
+                &:first-child {
+                    background-color: abs.$vendedor-primario;
+                    color: #1c2217;
+                    border-color: abs.$vendedor-primario;
+
+                    &:hover {
+                        background-color: abs.$vendedor-secundario;
+                        border-color: abs.$vendedor-secundario;
+                        color: #141810;
+                    }
+                }
+            }
+        }
+    }
+
+    > div > div > div > img {
+        position: absolute;
+        top: -3rem;
+        right: 4rem;
+        z-index: 2;
+        width: clamp(260px, 34vw, 530px);
+        height: auto;
+        object-fit: contain;
+        pointer-events: none;
+        filter: drop-shadow(0 14px 24px rgba(abs.$vendedor-primario, 0.22));
+    }
+
+    > div > div > div:nth-of-type(2) {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        max-width: 90%;
+        margin-top: 100px;
+        margin-bottom: 100px;
+
+        > h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: abs.$vendedor-acento;
+        }
+
+        > div {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+
+            > div {
+                background-color: abs.$vendedor-secundario;
+                border: 2px solid abs.$vendedor-acento;
+                border-radius: 24px;
+                padding: 1.5rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.65rem;
+
+                > h3 {
+                    margin: 0;
+                    font-size: 1.12rem;
+                    color: #1c2217;
+                }
+
+                > p {
+                    margin: 0;
+                    font-size: 0.94rem;
+                    line-height: 1.55;
+                    color: #252c1e;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 900px) {
+        > div > div > div:first-child {
+            padding-right: 2rem;
+        }
+
+        > div > div > img {
+            position: static;
+            align-self: flex-end;
+            width: clamp(190px, 60vw, 290px);
+            margin-top: -4.5rem;
+            margin-right: -0.5rem;
+            margin-bottom: -2rem;
+        }
+    }
+}

@@ -14,16 +14,18 @@
         {{ parent() }}
     {% endblock %}
 
-    <div>
+    <section>
+        <div>
 
-        <h1>Editar Perfil</h1>
+            <h1>Editar Perfil</h1>
 
-        <a href="{{ path('inicio_super_admin') }}" class="button-confirm">Volver a la inicio</a>
+            <a href="{{ path('inicio_super_admin') }}" class="button-confirm">Volver al inicio</a>
 
-    </div>
+        </div>
 
-    {{ include('shared/_form.html.twig', {'button_label': 'Update'}) }}
+        {{ include('shared/_form.html.twig', {'button_label': 'Actualizar'}) }}
 
+    </section>
     {% block footer %}
         {{ parent() }}
     {% endblock %}

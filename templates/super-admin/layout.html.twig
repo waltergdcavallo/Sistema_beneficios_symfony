@@ -3,23 +3,26 @@
 {% block navbar %}
     <nav class="navbar-super-admin" aria-label="Navegación de super administrador">
         <div>
-            <a href="{#{ path('app_home') }#}">
+            <a href="{{ path('inicio_super_admin') }}">
                 Sistema de Beneficios
             </a>
 
             <div>
-                <a href="{#{ path('admin_usuarios_index') }#}">Usuarios</a>
-                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
-                <a href="{#{ path('producto_index') }#}">Productos</a>
-                <a href="{#{ path('venta_index') }#}">Ventas</a>
+                <a href="{{ path('usuario_lista_super_admin') }}">Usuarios</a>
+                <a href="{{ path('beneficio_lista_super_admin') }}">Beneficios</a>
+                <a href="{{ path('producto_lista_super_admin') }}">Productos</a>
+                <a href="{{ path('venta_lista_super_admin') }}">Ventas</a>
             </div>
 
             <div>
                 <span>Super Admin</span>
 
-                <a href="{#{ path('app_perfil') }#}">
-                    <img src="{#{ asset('images/avatar-default.png') }#}" alt="Foto de perfil">
+                <a href="{{ path('perfil_super_admin') }}">
+                    <img src="{{ asset(app.user.Foto) }}" alt="Foto de perfil">
                     <span>Ver perfil</span>
+                </a>
+                <a href="{{ path('app_logout') }}">
+                    Cerrar sesión
                 </a>
             </div>
         </div>
@@ -37,11 +40,6 @@
             </div>
     
             <div>
-                <a href="{#{ path('admin_usuarios_index') }#}">Usuarios</a>
-                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
-                <a href="{#{ path('producto_index') }#}">Productos</a>
-                <a href="{#{ path('venta_index') }#}">Ventas</a>
-                <a href="{#{ path('app_perfil') }#}">Mi perfil</a>
             </div>
     
             <span>© {{ 'now'|date('Y') }} Sistema de Beneficios</span>

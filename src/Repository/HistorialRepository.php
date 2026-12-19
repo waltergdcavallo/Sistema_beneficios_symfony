@@ -27,18 +27,36 @@ class HistorialRepository extends ServiceEntityRepository
     public function findHistorialByUsuario(int $usuarioId): array
     {
         return $this->createQueryBuilder('h')
-            ->andWhere('h.usuario = :usuarioId')
-            ->setParameter('usuarioId', $usuarioId)
-            ->orderBy('h.id', 'DESC')
-            ->getQuery()
-            ->getResult();
+        ->andWhere('h.Id_usuario = :idUsuario')
+        ->setParameter('idUsuario', $usuarioId)
+        ->orderBy('h.id', 'DESC')
+        ->getQuery()
+        ->getResult();
     }
 
     public function findHistorialByBeneficio(int $beneficioId): array
     {
         return $this->createQueryBuilder('h')
-            ->andWhere('h.beneficio = :beneficioId')
-            ->setParameter('beneficioId', $beneficioId)
+        ->leftJoin('h.Id_beneficio', 'b')
+        ->addSelect('b')
+        ->leftJoin('h.Id_usuario', 'u')
+        ->addSelect('u')
+        ->andWhere('b.id = :beneficioId')
+        ->setParameter('beneficioId', $beneficioId)
+        ->orderBy('h.id', 'DESC')
+        ->getQuery()
+        ->getResult();
+    }
+
+    public function findHistorialByCreador(string $creador): array
+    {
+        return $this->createQueryBuilder('h')
+            ->leftJoin('h.Id_beneficio', 'b')
+            ->addSelect('b')
+            ->leftJoin('h.Id_usuario', 'u')
+            ->addSelect('u')
+            ->andWhere('b.Creador = :creador')
+            ->setParameter('creador', $creador)
             ->orderBy('h.id', 'DESC')
             ->getQuery()
             ->getResult();

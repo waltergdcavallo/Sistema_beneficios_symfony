@@ -29,11 +29,11 @@
                     <tbody>
                         {% for historial in historiales %}
                             <tr>
-                                <td>{{ historial.usuario.nombreyapellido }}</td>
-                                <td>{{ historial.beneficio.nombre }}</td>
-                                <td>{{ historial.fecha_inscripcion }}</td>
+                                <td>{{ historial.IdUsuario.nombre ~ ' ' ~ historial.IdUsuario.apellido }}</td>
+                                <td>{{ historial.IdBeneficio.nombre }}</td>
+                                <td>{{ historial.fechaInscripto ? historial.fechaInscripto|date('d/m/Y') : '-' }}</td>
                                 <td>
-                                    <a href="{{ path('beneficio_detalle_vendedor', {beneficioId: beneficio.id}) }}">
+                                    <a href="{{ path('beneficio_detalle_vendedor', {beneficioId: historial.IdBeneficio.id}) }}">
                                         Ver beneficio
                                     </a>
                                 </td>

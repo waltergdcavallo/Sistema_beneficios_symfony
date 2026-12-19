@@ -4,11 +4,9 @@ namespace App\Form;
 
 use App\Entity\DetalleVenta;
 use App\Entity\Producto;
-use App\Entity\Venta;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -17,22 +15,18 @@ class DetalleVentaType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('Entregado', CheckboxType::class, [
-                'label' => 'Si',
-                'label' => 'No',
-            ])
-            ->add('Pagado', CheckboxType::class, [
-                'label' => 'Si',
-                'label' => 'No',
-            ])
-            ->add('Id_venta', EntityType::class, [
-                'class' => Venta::class,
-                'choice_label' => 'id',
-            ])
             ->add('Id_producto', EntityType::class, [
                 'class' => Producto::class,
-                'choice_label' => 'id',
+                'choices' => $options['productos'],
+                'label' => 'Producto',
+                'choice_label' => static function (Producto $producto): string {
+                    $precio = $producto->getPrecio();
+                    return sprintf('%s ($%s)', $producto->getNombre(), number_format((float) $precio, 2, ',', '.'));
+                },
+                'placeholder' => 'Seleccioná un producto',
             ])
+            ->add('Entregado', null, ['required' => false])
+            ->add('Pagado', null, ['required' => false])
         ;
     }
 
@@ -40,6 +34,7 @@ class DetalleVentaType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => DetalleVenta::class,
+            'productos' => [],
         ]);
     }
 }

@@ -8,13 +8,14 @@ security:
         app_user_provider:
             entity:
                 class: App\Entity\Usuario
-                property: email
+                property: Email
 
     role_hierarchy:
-        ROLE_SUPER_ADMIN: [ROLE_SUPER_ADMIN]
-        ROLE_ADMIN: [ROLE_ADMINISTRADOR]
-        ROLE_VENDEDOR: [ROLE_VENDEDOR]
-        ROLE_PENDIENTE: [ROLE_PENDIENTE]
+            ROLE_SUPER_ADMIN: [ROLE_ADMIN, ROLE_ADMINISTRADOR]
+            ROLE_ADMIN: [ROLE_ADMINISTRADOR]
+            ROLE_ADMINISTRADOR: [ROLE_ADMIN]
+            ROLE_VENDEDOR: [ROLE_VENDEDOR]
+            ROLE_PENDIENTE: [ROLE_PENDIENTE]
 
     firewalls:
         dev:
@@ -27,8 +28,8 @@ security:
             form_login:
                 login_path: app_login
                 check_path: app_login
-                username_parameter: _email
-                password_parameter: _password
+                username_parameter: email
+                password_parameter: password
                 enable_csrf: true
                 default_target_path: app_post_login
                 always_use_default_target_path: false

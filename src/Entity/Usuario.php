@@ -37,14 +37,12 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[Assert\NotBlank(message: 'El email es obligatorio.', groups: ['crear', 'editar'])]
     #[Assert\Email(message: 'Ingresá un email válido.', groups: ['crear', 'editar'])]
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $Email = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $Direccion = null;
 
-    #[Assert\NotBlank(message: 'La contraseña es obligatoria.', groups: ['crear'])]
-    #[Assert\Length(min: 8, groups: ['crear'])]
     #[ORM\Column(length: 255)]
     private ?string $Password = null;
 
@@ -260,12 +258,12 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getNombreYApellido(): string
     {
-        return $this->nombre." ".$this->apellido;
+        return $this->Nombre." ".$this->Apellido;
     }
 
     public function getUserIdentifier(): string
     {
-        return (string) $this->email;
+        return (string) $this->Email;
     }
 
     public function eraseCredentials(): void

@@ -17,6 +17,9 @@
     <section>
         <div>
             <div>
+                <h1>Historial</h1>
+            </div>
+            <div>
                 <table>
                     <thead>
                         <tr>
@@ -28,12 +31,14 @@
                     </thead>
                     <tbody>
                         {% for historial in historiales %}
+                        {% set beneficio = historial.IdBeneficio %}
+                        {% set usuario = historial.IdUsuario %}
                             <tr>
-                                <td>{{ historial.usuario.nombreyapellido }}</td>
-                                <td>{{ historial.beneficio.nombre }}</td>
-                                <td>{{ historial.fecha_inscripcion }}</td>
+                                <td>{{ usuario.nombre }}</td>
+                                <td>{{ beneficio.nombre }}</td>
+                                <td>{{ historial.fechaInscripto ? historial.fechaInscripto|date('d/m/Y') : '-' }}</td>
                                 <td>
-                                    <a href="{{ path('usuario_beneficio_detalle_admin', {usuarioId: usuario.id}) }}">
+                                    <a href="{{ path('usuario_detalle_admin', {usuarioId: usuario.id}) }}">
                                         Ver usuario
                                     </a>
                                     <a href="{{ path('beneficio_detalle_admin', {beneficioId: beneficio.id}) }}">
@@ -43,11 +48,14 @@
                             </tr>
                         {% else %}
                             <tr>
-                                <td colspan="6">No hay registros cargados.</td>
+                                <td colspan="4">No hay registros cargados.</td>
                             </tr>
                         {% endfor %}
                     </tbody>
                 </table>
+                <div class="paginacion">
+                    {{ knp_pagination_render(historiales) }}
+                </div>
             </div>
         </div>
     </section>

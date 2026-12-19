@@ -38,14 +38,9 @@
                     <tbody>
                         {% for beneficio in beneficios %}
                             <tr>
-                                <td>{% if beneficio.imagen %}
-                                        <img src="{{ asset(beneficio.imagen) }}" alt="Imagen de {{ beneficio.nombre }}">
-                                    {% else %}
-                                        <img src="{{ asset('images/default-beneficio.png') }}">
-                                    {% endif %}
-                                </td>
+                                <td><img src="{{ asset(beneficio.imagen) }}"></td>
                                 <td>{{ beneficio.nombre }}</td>
-                                <td>{{ beneficio.fecha_inicio }}</td>
+                                <td>{{ beneficio.fechaInicio ? beneficio.fechaInicio|date('d/m/Y') : '-' }}</td>
                                 <td>{{ beneficio.creador }}</td>
                                 <td>
                                     <span>
@@ -56,6 +51,25 @@
                                     <a href="{{ path('beneficio_detalle_admin', {beneficioId: beneficio.id}) }}">
                                         Ver detalle
                                     </a>
+                                    <a href="{{ path('historial_lista_beneficio_admin', {beneficioId: beneficio.id}) }}">
+                                        Ver registrados
+                                    </a>
+
+                                    <details class="pdf-dropdown pdf-dropdown--izquierda">
+                                        <summary class="button-confirm">Reportes PDF</summary>
+                                        <div class="pdf-dropdown__menu" role="menu">
+                                            <a href="{{ path('admin_reporte_pdf', { beneficio_id: beneficio.id, tipo: 'general' }) }}" role="menuitem">
+                                                Reporte general
+                                            </a>
+                                            <a href="{{ path('admin_reporte_pdf', { beneficio_id: beneficio.id, tipo: 'productos' }) }}" role="menuitem">
+                                                Reporte de productos
+                                            </a>
+                                            <a href="{{ path('admin_reporte_pdf', { beneficio_id: beneficio.id, tipo: 'vendedores' }) }}" role="menuitem">
+                                                Ventas y rendiciones
+                                            </a>
+                                        </div>
+                                    </details>
+
                                 </td>
                             </tr>
                         {% else %}
@@ -65,6 +79,9 @@
                         {% endfor %}
                     </tbody>
                 </table>
+                <div class="paginacion">
+                    {{ knp_pagination_render(beneficios) }}
+                </div>
             </div>
         </div>
     </section>

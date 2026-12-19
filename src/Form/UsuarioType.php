@@ -4,23 +4,24 @@ namespace App\Form;
 
 use App\Entity\Usuario;
 use App\Enum\UserRole;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Image;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
 
 class UsuarioType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $esEdicion = (bool) $options['es_edicion'];
+        $mostrarRol = (bool) $options['mostrar_rol'];
 
         $passwordConstraints = [
             new Length(
@@ -37,12 +38,21 @@ class UsuarioType extends AbstractType
             );
         }
 
+        if ($mostrarRol) {
+                $builder->add('roleEnum', EnumType::class, [
+                'class' => UserRole::class,
+                'label' => 'Rol',
+                'choice_label' => static fn (UserRole $role): string => $role->label(),
+                'placeholder' => 'Seleccioná un rol',
+            ]);
+        }
+
         $builder
             ->add('Nombre')
             ->add('Apellido')
             ->add('Dni')
             ->add('Telefono')
-            ->add('email', EmailType::class, [
+            ->add('Email', EmailType::class, [
                 'label' => 'Correo electrónico',
             ])
             ->add('plainPassword', PasswordType::class, [
@@ -52,27 +62,35 @@ class UsuarioType extends AbstractType
                 'constraints' => $passwordConstraints,
             ])
             ->add('Direccion')
-            ->add('rol', EnumType::class, [
-                'class' => UserRole::class,
-                'label' => 'Rol',
-                'choice_label' => static fn (UserRole $role): string => $role->label(),
+            ->add('Foto', FileType::class, [
+                'label' => 'Foto de perfil',
+                'mapped' => false,
+                'required' => false,
+                'constraints' => [
+                    new Image(
+                        maxSize: '2M',
+                        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+                        mimeTypesMessage: 'Subí una imagen válida (JPG, PNG o WEBP).',
+                        groups: ['crear', 'editar'],
+                    ),
+                ],
             ])
-            ->add('Foto')
         ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-       $resolver->setDefaults([
-        'data_class' => Usuario::class,
-        'es_edicion' => false,
-        'validation_groups' => static function (FormInterface $form): array {
-            $esEdicion = $form->getConfig()->getOption('es_edicion');
+        $resolver->setDefaults([
+            'data_class' => Usuario::class,
+            'es_edicion' => false,
+            'mostrar_rol' => true,
+            'validation_groups' => static function (FormInterface $form): array {
+                $esEdicion = $form->getConfig()->getOption('es_edicion');
 
-            return $esEdicion ? ['editar'] : ['crear'];
-        },
+                return $esEdicion ? ['editar'] : ['crear'];
+            },
         ]);
-        
+        $resolver->addAllowedTypes('mostrar_rol', 'bool');
         $resolver->addAllowedTypes('es_edicion', 'bool');
     }
 }

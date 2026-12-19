@@ -17,6 +17,9 @@
     <section>
         <div>
             <div>
+                <h1>Listado de beneficios</h1>
+            </div>
+            <div>
                 <table>
                     <thead>
                         <tr>
@@ -31,15 +34,9 @@
                     <tbody>
                         {% for beneficio in beneficios %}
                             <tr>
-                                <td>
-                                    {% if beneficio.imagen %}
-                                        <img src="{{ asset(beneficio.imagen) }}" alt="Imagen de {{ beneficio.nombre }}">
-                                    {% else %}
-                                        <img src="{{ asset('images/default-beneficio.png') }}">
-                                    {% endif %}
-                                </td>
+                                <td><img src="{{ asset(beneficio.imagen) }}"></td>
                                 <td>{{ beneficio.nombre }}</td>
-                                <td>{{ beneficio.fecha_inicio }}</td>
+                                <td>{{ beneficio.fechaInicio ? beneficio.fechaInicio|date('d/m/Y') : '-' }}</td>
                                 <td>{{ beneficio.creador }}</td>
                                 <td>
                                     <span>
@@ -59,6 +56,9 @@
                         {% endfor %}
                     </tbody>
                 </table>
+                <div class="paginacion">
+                    {{ knp_pagination_render(beneficios) }}
+                </div>
             </div>
         </div>
     </section>

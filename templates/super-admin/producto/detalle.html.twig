@@ -1,9 +1,9 @@
-{% extends 'admin/layout.html.twig' %}
+{% extends 'super-admin/layout.html.twig' %}
 
 {% block title %}Producto{% endblock %}
 
 {% block body %}
-    <body class="detalle-admin">
+    <body class="detalle-super-admin">
 
     {% block navbar %}
         {{ parent() }}
@@ -20,27 +20,24 @@
 
                 <div>
                     <div>
-                        {% if producto.beneficio.imagen %}
-                            <img src="{{ asset(producto.beneficio.imagen) }}" alt="Imagen de {{ producto.beneficio.nombre }}">
-                        {% else %}
-                            <img src="{{ asset('images/default-beneficio.png') }}">
-                        {% endif %}
-                    </div>
-                    <div>
                         <span>Nombre</span>
-                        <span>{{ beneficio.nombre }}</span>
+                        <span>{{ producto.nombre }}</span>
                     </div>
                     <div>
                         <span>Stock inicial</span>
-                        <span>{{ producto.stock_inicial }}</span>
+                        <span>{{ producto.stockInicial }}</span>
                     </div>
                     <div>
                         <span>Stock actual</span>
-                        <span>{{ producto.stock_actual }}</span>
+                        <span>{{ producto.stockActual }}</span>
                     </div>
                     <div>
                         <span>beneficio asociado</span>
-                        <span>{{ producto.beneficio.nombre }}</span>
+                        <span>{{ producto.Idbeneficio.nombre }}</span>
+                    </div>
+                    <div>
+                        <span>Imagen del beneficio</span>
+                        <img src="{{ asset(producto.Idbeneficio.imagen) }}">
                     </div>
                 </div>
 

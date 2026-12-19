@@ -3,22 +3,26 @@
 {% block navbar %}
     <nav class="navbar-admin" aria-label="Navegación de usuario">
         <div>
-            <a href="{#{ path('app_home') }#}">
+            <a href="{{ path('inicio_admin') }}">
                 Sistema de Beneficios
             </a>
 
             <div>
-                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
-                <a href="{#{ path('producto_index') }#}">Productos</a>
-                <a href="{#{ path('venta_index') }#}">Ventas</a>
+                <a href="{{ path('beneficio_lista_admin') }}">Mis Beneficios</a>
+                <a href="{{ path('producto_lista_admin') }}">Mis Productos</a>
+                <a href="{{ path('venta_lista_admin') }}">Ventas</a>
+                <a href="{{ path('historial_lista_admin') }}">Inscriptos a beneficios</a>
             </div>
 
             <div>
-                <span>Activo</span>
+                <span>Admin</span>
 
-                <a href="{#{ path('app_perfil') }#}">
-                    <img src="{#{ asset('images/avatar-default.png') }#}" alt="Foto de perfil">
+                <a href="{{ path('perfil_admin') }}">
+                    <img src="{{ asset(app.user.Foto) }}" alt="Foto de perfil">
                     <span>Ver perfil</span>
+                </a>
+                <a href="{{ path('app_logout') }}">
+                    Cerrar sesión
                 </a>
             </div>
         </div>
@@ -36,10 +40,6 @@
             </div>
 
             <div>
-                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
-                <a href="{#{ path('producto_index') }#}">Productos</a>
-                <a href="{#{ path('venta_index') }#}">Ventas</a>
-                <a href="{#{ path('app_perfil') }#}">Mi perfil</a>
             </div>
 
             <span>© {{ 'now'|date('Y') }} Sistema de Beneficios</span>

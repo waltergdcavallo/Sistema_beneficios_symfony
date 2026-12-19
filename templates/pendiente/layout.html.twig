@@ -6,18 +6,15 @@
             <a href="{{ path('inicio_pendiente') }}">
                 Sistema de Beneficios
             </a>
-
-            <div>
-                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
-                <a href="{#{ path('app_estado_solicitud') }#}">Estado de cuenta</a>
-            </div>
-
             <div>
                 <span>Pendiente</span>
 
-                <a href="{#{ path('app_perfil') }#}">
-                    <img src="{#{ asset('images/avatar-default.png') }#}" alt="Foto de perfil">
+                <a href="{{ path('perfil_pendiente') }}">
+                    <img src="{{ asset(app.user.Foto) }}" alt="Foto de perfil">
                     <span>Ver perfil</span>
+                </a>
+                <a href="{{ path('app_logout') }}">
+                    Cerrar sesión
                 </a>
             </div>
         </div>

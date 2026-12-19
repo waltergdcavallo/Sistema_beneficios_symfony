@@ -1,1 +1,73 @@
-{% extends 'layout.html.twig' %}
+{% extends 'super-admin/layout.html.twig' %}
+
+{% block title %}Panel de super administración{% endblock %}
+
+{% block body %}
+
+    <body class="inicio-super-admin">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+        <div>
+            <div>
+                <div>
+                    <p>Panel de super administración</p>
+                    <h1>
+                        Control global del sistema, roles y configuraciones críticas
+                    </h1>
+                    <p>
+                        Administrá los niveles de acceso, supervisá a los administradores y
+                        mantené el control integral sobre la plataforma, los usuarios y la
+                        operación general del sistema.
+                    </p>
+
+                    <div>
+                        <a href="#control-global">
+                            Control global
+                        </a>
+                        <a href="{{ path('app_logout') }}">
+                            Cerrar sesión
+                        </a>
+                    </div>
+                </div>
+                <img src="{{ asset('images/branding/imagen-super-admin.png') }}">
+
+                <div id="control-global">
+                    <h2>Alcance de super administración</h2>
+
+                    <div>
+                        <div>
+                            <h3>Roles y privilegios</h3>
+                            <p>
+                                Asigná y auditá permisos de alto nivel, gestión de administradores
+                                y control de acceso para cada rol de la plataforma.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Supervisión de usuarios</h3>
+                            <p>
+                                Revisá el estado general de las cuentas, aprobaciones pendientes y
+                                trazabilidad de usuarios en todo el sistema.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Operación y configuración</h3>
+                            <p>
+                                Monitoreá el funcionamiento global de beneficios, stock y ventas
+                                con respaldo completo sobre los módulos activos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+    </body>
+{% endblock %}

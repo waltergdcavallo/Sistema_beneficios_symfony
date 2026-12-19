@@ -14,16 +14,70 @@
         {{ parent() }}
     {% endblock %}
 
-    <div>
+    <section>
+        <div>
+            <h1>Registrar venta</h1>
+            <a href="{{ path('venta_lista_vendedor') }}">Volver al listado</a>
+        </div>
 
-        <h1>Crear venta</h1>
+        <div>
+            {{ form_start(form) }}
 
-        <a href="{{ path('venta_lista_vendedor') }}">Volver a la lista</a>
+                <div>
+                    {{ form_errors(form) }}
 
-    </div>
+                    <div>
+                        {{ form_label(form.Fecha_venta, 'Fecha de venta') }}
+                        {{ form_widget(form.Fecha_venta, { attr: { class: 'campo-vendedor', type: 'date' } }) }}
+                        {{ form_errors(form.Fecha_venta) }}
+                    </div>
 
-    {{ include('shared/_form.html.twig') }}
+                    <div>
+                        {{ form_label(form.Cantidad, 'Cantidad') }}
+                        {{ form_widget(form.Cantidad, { attr: { class: 'campo-vendedor' } }) }}
+                        {{ form_errors(form.Cantidad) }}
+                    </div>
 
+                    <div>
+                        {{ form_label(form.Monto, 'Monto') }}
+                        {{ form_widget(form.Monto, { attr: { class: 'campo-vendedor' } }) }}
+                        {{ form_errors(form.Monto) }}
+                    </div>
+
+                    <div>
+                        <span>Detalle de productos</span>
+
+                        {% for detalleForm in form.Detalle %}
+                            <div class="detalle-item">
+                                <div>
+                                    {{ form_label(detalleForm.Id_producto, 'Producto') }}
+                                    {{ form_widget(detalleForm.Id_producto, { attr: { class: 'campo-vendedor' } }) }}
+                                    {{ form_errors(detalleForm.Id_producto) }}
+                                </div>
+
+                                <div>
+                                    {{ form_label(detalleForm.Entregado, 'Entregado', { attr: { class: 'radio' } }) }}
+                                    {{ form_widget(detalleForm.Entregado) }}
+                                    {{ form_errors(detalleForm.Entregado) }}
+                                </div>
+
+                                <div>
+                                    {{ form_label(detalleForm.Pagado, 'Pagado', { attr: { class: 'radio' } }) }}
+                                    {{ form_widget(detalleForm.Pagado) }}
+                                    {{ form_errors(detalleForm.Pagado) }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="button-confirm">Guardar</button>
+                </div>
+
+            {{ form_end(form) }}
+        </div>
+    </section>
     {% block footer %}
         {{ parent() }}
     {% endblock %}

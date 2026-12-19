@@ -4,68 +4,65 @@
 
 {% block body %}
 
-    <body class="lista-vendedor">
+    <div class="lista-vendedor">
 
-    {% block navbar %}
-        {{ parent() }}
-    {% endblock %}
+        {% block navbar %}
+            {{ parent() }}
+        {% endblock %}
+    
+        {% block messages %}
+            {{ parent() }}
+        {% endblock %}
 
-    {% block messages %}
-        {{ parent() }}
-    {% endblock %}
-
-    <section>
-        <div>
+        <section>
             <div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Imagen</th>
-                            <th>Nombre</th>
-                            <th>Fecha de inicio</th>
-                            <th>Creador</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for beneficio in beneficios %}
+                <div>
+                    <table>
+                        <thead>
                             <tr>
-                                <td>
-                                    {% if beneficio.imagen %}
-                                        <img src="{{ asset(beneficio.imagen) }}" alt="Imagen de {{ beneficio.nombre }}">
-                                    {% else %}
-                                        <img src="{{ asset('images/default-beneficio.png') }}">
-                                    {% endif %}
-                                </td>
-                                <td>{{ beneficio.nombre }}</td>
-                                <td>{{ beneficio.fecha_inicio }}</td>
-                                <td>{{ beneficio.creador }}</td>
-                                <td>
-                                    <span>
-                                        {{ beneficio.estado.value }}
-                                    </span>
-                                </td>
-                                <td>
-                                    <a href="{{ path('beneficio_detalle_vendedor', {beneficioId: beneficio.id}) }}">
-                                        Ver detalle
-                                    </a>
-                                </td>
+                                <th>Imagen</th>
+                                <th>Nombre</th>
+                                <th>Fecha de inicio</th>
+                                <th>Creador</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
                             </tr>
-                        {% else %}
-                            <tr>
-                                <td colspan="6">No hay registros cargados.</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {% for beneficio in beneficios %}
+                                <tr>
+                                    <td><img src="{{ asset(beneficio.imagen) }}"></td>
+                                    <td>{{ beneficio.nombre }}</td>
+                                    <td>{{ beneficio.fechaInicio ? beneficio.fechaInicio|date('d/m/Y') : '-' }}</td>
+                                    <td>{{ beneficio.creador }}</td>
+                                    <td>
+                                        <span>
+                                            {{ beneficio.estado.value }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ path('beneficio_detalle_vendedor', {beneficioId: beneficio.id}) }}">
+                                            Ver detalle
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="6">No hay registros cargados.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="paginacion">
+                        {{ knp_pagination_render(beneficios) }}
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    {% block footer %}
-        {{ parent() }}
-    {% endblock %}
+        {% block footer %}
+            {{ parent() }}
+        {% endblock %}
 
-    </body>
+    </div>
 {% endblock %}

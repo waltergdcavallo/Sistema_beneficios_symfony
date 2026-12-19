@@ -14,45 +14,75 @@
     {% endblock %}
 
     <section>
-        <div>
             <div>
-                <h1>Venta</h1>
                 <div>
-                    <div>
-                        <span>Monto</span>
-                        <span>{{ venta.monto }}</span>
-                    </div>
-                    <div>
-                        <span>Cantidad</span>
-                        <span>{{ venta.cantidad }}</span>
-                    </div>
-                    <div>
-                        <span>Fecha de la venta</span>
-                        <span>{{ venta.fecha_venta }}</span>
-                    </div>
-                    <h1>Detalles</h1>
-                    <div>
-                        <span>Producto relacionado</span>
-                        <span>{{ venta.detalle.producto.nombre }}</span>
-                    </div>
-                    <div>
-                        <span>Entregado</span>
-                        <span>{{ venta.detalle.entregado }}</span>
-                    </div>
-                    <div>
-                        <span>Pagado</span>
-                        <span>{{ venta.detalle.pagado }}</span>
-                    </div>
-                </div>
+                    <h1>Venta #{{ venta.id }}</h1>
 
-                <div>
-                    <a href="{{ path('venta_lista_admin') }}">
-                        Volver al listado
-                    </a>
+                    <div>
+                        <div>
+                            <span>Monto</span>
+                            <span>${{ venta.Monto }}</span>
+                        </div>
+
+                        <div>
+                            <span>Cantidad</span>
+                            <span>{{ venta.Cantidad }}</span>
+                        </div>
+
+                        <div>
+                            <span>Fecha de la venta</span>
+                            <span>{{ venta.fechaVenta ? venta.fechaVenta|date('d/m/Y') : '-' }}</span>
+                        </div>
+
+                        {% for detalle in venta.Detalle %}
+                        {% set producto = detalle.IdProducto %}
+                        {% set beneficio = producto ? producto.IdBeneficio : null %}
+
+                        <div>
+                            <span>Producto</span>
+                            <span>{{ producto ? producto.Nombre : '-' }}</span>
+                        </div>
+
+                        <div>
+                            <span>Beneficio asociado</span>
+                            <span>{{ beneficio ? beneficio.Nombre : 'Sin beneficio' }}</span>
+                        </div>
+
+                        <div>
+                            <span>Cantidad de productos</span>
+                            <span>{{ detalle.Cantidad ?? venta.Cantidad }}</span>
+                        </div>
+
+                        <div>
+                            <span>Entregado</span>
+                            <span>{{ detalle.Entregado ? 'Sí' : 'No' }}</span>
+                        </div>
+
+                        <div>
+                            <span>Pagado</span>
+                            <span>{{ detalle.Pagado ? 'Sí' : 'No' }}</span>
+                        </div>
+
+                        <div>
+                            <span>Imagen del beneficio</span>
+                            <img src="{{ asset(producto.Idbeneficio.Imagen) }}" alt="{{ beneficio.Nombre ?? 'Imagen del beneficio' }}">
+                        </div>
+                    {% else %}
+                        <div>
+                            <span>Detalles</span>
+                            <span>Esta venta no tiene detalles cargados.</span>
+                        </div>
+                    {% endfor %}
+                    </div>
+
+                    <div>
+                        <a href="{{ path('venta_lista_admin') }}">
+                            Volver al listado
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
     {% block footer %}
         {{ parent() }}

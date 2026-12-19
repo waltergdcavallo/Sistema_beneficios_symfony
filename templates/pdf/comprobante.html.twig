@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #222; }
+        h1 { font-size: 18px; margin-bottom: 4px; }
+        .meta { color: #555; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f2f2f2; }
+        .total { text-align: right; font-weight: bold; margin-top: 12px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Comprobante de Venta #{{ venta.id }}</h1>
+    <div class="meta">
+        Fecha: {{ venta.FechaVenta ? venta.FechaVenta|date('d/m/Y') : '-' }}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Pagado</th>
+                <th>Entregado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detalle in venta.Detalle %}
+                <tr>
+                    <td>{{ detalle.IdProducto ? detalle.IdProducto.Nombre : '-' }}</td>
+                    <td>{{ detalle.isPagado ? 'Sí' : 'No' }}</td>
+                    <td>{{ detalle.isEntregado ? 'Sí' : 'No' }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total">Monto: ${{ venta.Monto }}</div>
+</body>
+</html>

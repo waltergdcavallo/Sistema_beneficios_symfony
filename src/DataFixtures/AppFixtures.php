@@ -112,10 +112,18 @@ class AppFixtures extends Fixture
             $usuario->setTelefono('0342-' . rand(4000000, 4999999));
             $usuario->setEmail($email);
             $usuario->setDireccion($calles[array_rand($calles)] . ' ' . rand(100, 4000));
-            $usuario->setFoto('/img/default-avatar.png');
 
             $rolAleatorio = $roles[array_rand($roles)];
             $usuario->setRoles($rolAleatorio);
+
+            $Foto = match ($rolAleatorio) {
+            UserRole::ROLE_SUPER_ADMIN => 'images/default/superadmin/avatar-super-admin.png',
+            UserRole::ROLE_ADMINISTRADOR => 'images/default/admin/avatar-admin.png',
+            UserRole::ROLE_VENDEDOR => 'images/default/vendedor/avatar-vendedor.png',
+            UserRole::ROLE_PENDIENTE => 'images/default/pendiente/avatar-pendiente.png',
+            };
+
+            $usuario->setFoto($Foto);
 
             $passwordPlano = 'usuario' . $i;
             $passwordHash = $this->passwordHasher->hashPassword(
@@ -125,8 +133,118 @@ class AppFixtures extends Fixture
             $usuario->setPassword($passwordHash);
 
             $manager->persist($usuario);
+
+            $manager->flush();
+            
             $this->addReference('usuario_' . $i, $usuario);
         }
+            //superadmin
+            $super_admin = new Usuario();
+            $super_admin->setNombre('super');
+            $super_admin->setApellido('admin');
+            $super_admin->setDni((string) rand(20000000, 48999999));
+            $super_admin->setTelefono('0342-' . rand(4000000, 4999999));
+            $super_admin->setEmail('superadmin@gmail.com');
+            $super_admin->setDireccion($calles[array_rand($calles)] . ' ' . rand(100, 4000));
+
+            $rolAleatorio = UserRole::from('ROLE_SUPER_ADMIN');
+            $super_admin->setRoles($rolAleatorio);
+
+            $Foto = 'images/default/superadmin/avatar-super-admin.png';
+
+            $super_admin->setFoto($Foto);
+
+            $passwordPlano = '12345678';
+            $passwordHash = $this->passwordHasher->hashPassword(
+                $super_admin,
+                $passwordPlano
+            );
+            $super_admin->setPassword($passwordHash);
+
+            $manager->persist($super_admin);
+
+            $manager->flush();
+
+            //admin
+            $admin = new Usuario();
+            $admin->setNombre('admin');
+            $admin->setApellido('sistema');
+            $admin->setDni((string) rand(20000000, 48999999));
+            $admin->setTelefono('0342-' . rand(4000000, 4999999));
+            $admin->setEmail('admin@gmail.com');
+            $admin->setDireccion($calles[array_rand($calles)] . ' ' . rand(100, 4000));
+
+            $rolAleatorio = UserRole::from('ROLE_ADMINISTRADOR');
+            $admin->setRoles($rolAleatorio);
+
+            $Foto = 'images/default/admin/avatar-admin.png';
+
+            $admin->setFoto($Foto);
+
+            $passwordPlano = '12345678';
+            $passwordHash = $this->passwordHasher->hashPassword(
+                $admin,
+                $passwordPlano
+            );
+            $admin->setPassword($passwordHash);
+
+            $manager->persist($admin);
+
+            $manager->flush();
+
+            //pendiente
+            $pendiente = new Usuario();
+            $pendiente->setNombre('pendiente');
+            $pendiente->setApellido('sistema');
+            $pendiente->setDni((string) rand(20000000, 48999999));
+            $pendiente->setTelefono('0342-' . rand(4000000, 4999999));
+            $pendiente->setEmail('pendiente@gmail.com');
+            $pendiente->setDireccion($calles[array_rand($calles)] . ' ' . rand(100, 4000));
+
+            $rolAleatorio = UserRole::from('ROLE_PENDIENTE');
+            $pendiente->setRoles($rolAleatorio);
+
+            $Foto = 'images/default/pendiente/avatar-pendiente.png';
+
+            $pendiente->setFoto($Foto);
+
+            $passwordPlano = '12345678';
+            $passwordHash = $this->passwordHasher->hashPassword(
+                $pendiente,
+                $passwordPlano
+            );
+            $pendiente->setPassword($passwordHash);
+
+            $manager->persist($pendiente);
+
+            $manager->flush();
+
+            //vendedor
+            $vendedor = new Usuario();
+            $vendedor->setNombre('vendedor');
+            $vendedor->setApellido('sistema');
+            $vendedor->setDni((string) rand(20000000, 48999999));
+            $vendedor->setTelefono('0342-' . rand(4000000, 4999999));
+            $vendedor->setEmail('vendedor@gmail.com');
+            $vendedor->setDireccion($calles[array_rand($calles)] . ' ' . rand(100, 4000));
+
+            $rolAleatorio = UserRole::from('ROLE_VENDEDOR');
+            $vendedor->setRoles($rolAleatorio);
+
+            $Foto = 'images/default/vendedor/avatar-vendedor.png';
+
+            $vendedor->setFoto($Foto);
+
+            $passwordPlano = '12345678';
+            $passwordHash = $this->passwordHasher->hashPassword(
+                $vendedor,
+                $passwordPlano
+            );
+            $vendedor->setPassword($passwordHash);
+
+            $manager->persist($vendedor);
+
+            $manager->flush();
 
        //beneficios 
 
@@ -201,8 +319,13 @@ class AppFixtures extends Fixture
 
             $tituloBase = $titulosBeneficios[array_rand($titulosBeneficios)];
             $beneficio->setNombre($tituloBase . ' #' . $i);
+            
+            if($i>20){
+                $creador = sprintf('%s.%s%d@%s', $slugNombre, $slugApellido, $i, $dominio);
+            } else{
+                $creador="admin@gmail.com";
+            }
 
-            $creador = $nombres[array_rand($nombres)] . ' ' . $apellidos[array_rand($apellidos)];
             $beneficio->setCreador($creador);
 
             $diasInicio = rand(-30, 15);
@@ -218,9 +341,12 @@ class AppFixtures extends Fixture
             $beneficio->setEstado($estado);
 
             $beneficio->setDescripcion($descripciones[array_rand($descripciones)]);
-            $beneficio->setImagen('/img/default-beneficio.png');
+            $beneficio->setImagen('images/default/beneficio/avatar-beneficio.png');
 
             $manager->persist($beneficio);
+
+            $manager->flush();
+
             $this->addReference('beneficio_' . $i, $beneficio);
         }
 
@@ -271,6 +397,9 @@ class AppFixtures extends Fixture
             $producto->setIdBeneficio($beneficio);
 
             $manager->persist($producto);
+
+            $manager->flush();
+
             $this->addReference('producto_' . $i, $producto);
         }
 
@@ -306,6 +435,9 @@ class AppFixtures extends Fixture
             $venta->setIdUsuario($usuario);
 
             $manager->persist($venta);
+
+            $manager->flush();
+
             $this->addReference('venta_' . $i, $venta);
         }
 
@@ -335,6 +467,9 @@ class AppFixtures extends Fixture
             $detalleVenta->setEntregado($entregado);
 
             $manager->persist($detalleVenta);
+
+            $manager->flush();
+
             $this->addReference('detalle_venta_' . $i, $detalleVenta);
         }
 
@@ -385,9 +520,10 @@ class AppFixtures extends Fixture
             $historial->setFechaInscripto($fechaInscripto);
 
             $manager->persist($historial);
+
+            $manager->flush();
+
             $this->addReference('historial_' . $creados, $historial);
         }
-
-        $manager->flush();
     }
 }

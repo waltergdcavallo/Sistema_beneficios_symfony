@@ -32,9 +32,9 @@
     justify-content: center;
     padding: 0.55rem 1.25rem;
     border-radius: 999px;
-    background-color: #3E8E63;
-    color: #F6FFF9;
-    border: 1.5px solid #2D6F4B;
+    background-color: #3E8E63 !important;
+    color: #F6FFF9 !important;
+    border: 1.5px solid #2D6F4B !important;
     font-size: 0.92rem;
     font-weight: 700;
     line-height: 1.2;
@@ -44,9 +44,9 @@
     transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
-        background-color: #2F734E;
+        background-color: #2F734E !important;
         color: #FFFFFF;
-        border-color: #215539;
+        border-color: #215539 !important;
         box-shadow: 0 6px 16px rgba(47, 115, 78, 0.3);
         transform: translateY(-2px);
     }

@@ -6,6 +6,7 @@ use App\Entity\Producto;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Query;
+use App\Entity\Usuario;
 
 /**
  * @extends ServiceEntityRepository<Producto>
@@ -17,11 +18,12 @@ class ProductoRepository extends ServiceEntityRepository
         parent::__construct($registry, Producto::class);
     }
 
-    public function findProductosAlfabeticamente(): Query
+    public function findProductosAlfabeticamente(): array
     {
         return $this->createQueryBuilder('p')
-        ->orderBy('p.nombre', 'ASC')
-        ->getQuery();
+        ->orderBy('p.Nombre', 'ASC')
+        ->getQuery()
+        ->getResult();
     }
 
     public function findByBeneficio(int $beneficioId): array
@@ -48,15 +50,26 @@ class ProductoRepository extends ServiceEntityRepository
     public function findByCreador(string $creador): array
     {
         return $this->createQueryBuilder('p')
-            ->innerJoin('p.beneficio', 'b')
+            ->innerJoin('p.Id_beneficio', 'b')
             ->addSelect('b')
-            ->andWhere('b.creador LIKE :creador')
+            ->andWhere('b.Creador LIKE :creador')
             ->setParameter('creador', '%' . trim($creador) . '%')
             ->orderBy('p.id', 'DESC')
             ->getQuery()
             ->getResult();
     }
 
+    public function findDisponiblesForUsuario(Usuario $usuario): array
+    {
+        return $this->createQueryBuilder('p')
+            ->innerJoin('p.Id_beneficio', 'b')
+            ->innerJoin('App\Entity\Historial', 'h', 'WITH', 'h.Id_beneficio = b')
+            ->andWhere('h.Id_usuario = :usuario')
+            ->setParameter('usuario', $usuario)
+            ->orderBy('p.Nombre', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 //    /**
 //     * @return Producto[] Returns an array of Producto objects
 //     */

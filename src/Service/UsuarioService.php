@@ -69,8 +69,7 @@ class UsuarioService
         $hashedPassword = $this->passwordHasher->hashPassword($usuario, $plainPassword);
         $usuario->setPassword($hashedPassword);
 
-        $usuario->setEstado(EstadoUsuario::PENDIENTE);
-        $usuario->setRoles([RolUsuario::ROLE_PENDIENTE->value]);
+        $usuario->setRoles(UserRole::ROLE_PENDIENTE);
 
         $this->entityManager->persist($usuario);
         $this->entityManager->flush();
@@ -94,7 +93,7 @@ class UsuarioService
             throw new \DomainException('El email es obligatorio.');
         }
 
-        if ($this->usuarioRepository->findOneBy(['email' => $email]) !== null) {
+        if ($this->usuarioRepository->findOneBy(['Email' => $email]) !== null) {
             throw new \DomainException('Ya existe ese email.');
         }
     }

@@ -20,19 +20,15 @@
                 <div>
                    <div>
                         <span>Foto</span>
-                        {% if usuario.foto %}
-                            <img src="{{ asset(usuario.foto) }}" alt="Foto de {{ usuario.nombre }}">
-                        {% else %}
-                            <img src="{{ asset('images/default-usuario.png') }}">
-                        {% endif %}
+                            <img src="{{ asset(usuario.foto) }}">
                     </div>
                     <div>
                         <span>Nombre</span>
-                        <span>{{ usaurio.nombre }}</span>
+                        <span>{{ usuario.nombre|capitalize }}</span>
                     </div>
                     <div>
                         <span>Apellido</span>
-                        <span>{{ usaurio.apellido }}</span>
+                        <span>{{ usuario.apellido|capitalize }}</span>
                     </div>
                     <div>
                         <span>DNI</span>
@@ -52,11 +48,20 @@
                     </div>
                     <div>
                         <span>Rol</span>
-                        <span>{{ usuario.rol }}</span>
+                        <span>Vendedor</span>
                     </div>
                 </div>
 
                 <div>
+                {% if usuario.Foto !="images/default/vendedor/avatar-vendedor.png"%}
+                    <form method="post" action="{{ path('usuario_borrar_foto_vendedor') }}" onsubmit="return confirm('¿Querés volver a la foto por defecto? Se borrará tu foto actual.');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('foto_defecto_' ~ usuario.id) }}">
+                        <button type="submit" class="button-confirm">Borrar foto</button>
+                    </form>
+                {% endif %}
+                    <a href="{{ path('usuario_editar_vendedor') }}">
+                        Editar perfil
+                    </a>
                     <a href="{{ path('inicio_vendedor') }}">
                         Volver al inicio
                     </a>

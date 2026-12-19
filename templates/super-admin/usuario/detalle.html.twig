@@ -15,22 +15,20 @@
     <section>
         <div>
             <div>
+                <h1>{{ usuario.nombre|capitalize }}</h1>
+
                 <div>
                    <div>
-                        <span>Foto</span>
-                        {% if usuario.foto %}
-                            <img src="{{ asset(usuario.foto) }}" alt="Foto de {{ usuario.nombre }}">
-                        {% else %}
-                            <img src="{{ asset('images/default-usuario.png') }}">
-                        {% endif %}
+                    <span>Foto</span>
+                        <img src="{{ asset(usuario.foto) }}">
                     </div>
                     <div>
                         <span>Nombre</span>
-                        <span>{{ usaurio.nombre }}</span>
+                        <span>{{ usuario.nombre|capitalize }}</span>
                     </div>
                     <div>
                         <span>Apellido</span>
-                        <span>{{ usaurio.apellido }}</span>
+                        <span>{{ usuario.apellido|capitalize }}</span>
                     </div>
                     <div>
                         <span>DNI</span>
@@ -50,14 +48,36 @@
                     </div>
                     <div>
                         <span>Rol</span>
-                        <span>{{ usuario.rol }}</span>
+                        <span>
+                            {% for rol in usuario.roles %}
+                                {% if rol == 'ROLE_ADMINISTRADOR' %}
+                                    Administrador
+                                {% elseif rol == 'ROLE_VENDEDOR' %}
+                                    Vendedor
+                                {% elseif rol == 'ROLE_SUPER_ADMIN' %}
+                                    Super Admin
+                                {% elseif rol == 'ROLE_PENDIENTE' %}
+                                    Pendiente
+                                {% endif %}
+                            {% endfor %}
+                        </span>
                     </div>
+
                 </div>
 
                 <div>
+                    <a href="{{ path('perfil_editar_super_admin') }}" class="button-confirm">
+                        Editar perfil
+                    </a>
                     <a href="{{ path('inicio_super_admin') }}">
                         Volver al inicio
                     </a>
+                    {% if usuario.Foto !="images/default/superadmin/avatar-super-admin.png"%}
+                        <form method="post" action="{{ path('usuario_borrar_foto_super_admin') }}" onsubmit="return confirm('¿Querés volver a la foto por defecto? Se borrará tu foto actual.');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('foto_defecto_' ~ usuario.id) }}">
+                            <button type="submit" class="button-cancel">Borrar foto</button>
+                        </form>
+                    {% endif %}
                 </div>
             </div>
         </div>

@@ -1,1 +1,165 @@
-@use '../abstracts/variables' as abs;
+@use '../abstracts' as abs;
+
+.inicio-super-admin {
+    background-color: abs.$super-admin-fondo;
+    color: abs.$super-admin-primario;
+    overflow-x: clip;
+
+    > div > div {
+        position: relative;
+        padding: 2.5rem 1.5rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    > div > div > div:first-child {
+        position: relative;
+        z-index: 1;
+        background-color: abs.$super-admin-acento;
+        border: 2px solid abs.$super-admin-secundario;
+        padding: 2.5rem 2rem;
+        display: flex;
+        border: 2px solid abs.$super-admin-secundario;
+        border-radius: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.15rem;
+
+        > p:first-child {
+            margin: 0;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            background-color: white;
+            color: abs.$super-admin-primario;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        > h1 {
+            margin: 0;
+            max-width: 24ch;
+            font-size: 2.1rem;
+            line-height: 1.18;
+            color: #2b172d;
+        }
+
+        > p:nth-child(3) {
+            margin: 0;
+            max-width: 65ch;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: abs.$super-admin-primario;
+        }
+
+        > div {
+            margin-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+
+            > a {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.6rem 1.25rem;
+                border-radius: 999px;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.95rem;
+                background-color: abs.$super-admin-secundario;
+                color: white;
+                border: 1.5px solid abs.$super-admin-primario;
+                transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+                &:hover {
+                    transform: translateY(-2px);
+                    background-color: abs.$super-admin-primario;
+                    color: abs.$super-admin-secundario;
+                    border-color: abs.$super-admin-primario;
+                }
+
+                &:first-child {
+                    background-color: abs.$super-admin-primario;
+                    color: white;
+                    border-color: abs.$super-admin-primario;
+
+                    &:hover {
+                        background-color: #563158;
+                        border-color: #563158;
+                        color: abs.$super-admin-secundario;
+                    }
+                }
+            }
+        }
+    }
+
+    > div > div > img {
+        position: absolute;
+        top: -2rem;
+        right: 5rem;
+        z-index: 2;
+        width: clamp(280px, 38vw, 540px);
+        height: auto;
+        object-fit: contain;
+        pointer-events: none;
+        filter: drop-shadow(0 14px 24px rgba(abs.$no-logueado-primario, 0.22));
+    }
+
+    > div > div > div:nth-of-type(2) {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        max-width: 90%;
+        margin-top: 100px;
+        margin-bottom: 100px;
+
+        > h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: abs.$super-admin-primario;
+        }
+
+        > div {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+
+            > div {
+                background-color: abs.$super-admin-secundario;
+                border: 2px solid abs.$super-admin-primario;
+                border-radius: 24px;
+                padding: 1.5rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.65rem;
+
+                > h3 {
+                    margin: 0;
+                    font-size: 1.12rem;
+                    color: abs.$super-admin-primario;
+                }
+
+                > p {
+                    margin: 0;
+                    font-size: 0.94rem;
+                    line-height: 1.55;
+                    color: abs.$super-admin-fondo;
+                }
+            }
+        }
+    }
+    @media (max-width: 900px) {
+        > div > div > div:first-child {
+            padding-right: 2rem;
+        }
+
+        > div > div > img {
+            position: static;
+            align-self: flex-end;
+            width: clamp(190px, 60vw, 290px);
+            margin-top: -4.5rem;
+            margin-right: -0.5rem;
+            margin-bottom: -2rem;
+        }
+    }
+}

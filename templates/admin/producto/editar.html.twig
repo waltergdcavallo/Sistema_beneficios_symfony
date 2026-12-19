@@ -13,25 +13,25 @@
     {% block messages %}
         {{ parent() }}
     {% endblock %}
-
-    <div>
-
-        <h1>Editar Producto</h1>
-
-        <a href="{{ path('producto_lista_admin') }}" class="button-confirm">Volver a la lista</a>
-
-        {% include 'shared/_delete.html.twig' with {
-        ruta_eliminar: 'producto_delete',
-        id: producto.id,
-        csrf_prefijo: 'delete',
-        mensaje_confirmacion: '¿Seguro que querés eliminar este producto?',
-        texto_boton: 'Eliminar producto'
-        } %}
-
-    </div>
-
-    {{ include('shared/_form.html.twig', {'button_label': 'Update'}) }}
-
+    <section>
+        <div>
+    
+            <h1>Editar Producto</h1>
+    
+            <a href="{{ path('producto_lista_admin') }}" class="button-confirm">Volver a la lista</a>
+    
+        </div>
+    
+        {{ include('shared/_form.html.twig', {'button_label': 'Actualizar'}) }}
+    
+            {% include 'admin/producto/_delete.html.twig' with {
+            ruta_eliminar: 'producto_borrar_admin',
+            id: producto.id,
+            csrf_prefijo: 'delete',
+            mensaje_confirmacion: '¿Seguro que querés eliminar este producto?',
+            texto_boton: 'Eliminar producto'
+            } %}
+    </section>
     {% block footer %}
         {{ parent() }}
     {% endblock %}

@@ -24,18 +24,31 @@ class VentaRepository extends ServiceEntityRepository
         ->getQuery();
     }
 
-    public function findVentaByUsuarioConDetalles(int $usuarioId): array
+    public function findVentasByUsuario(int $usuarioId): array
     {
         return $this->createQueryBuilder('v')
-            ->innerJoin('v.detallesVenta', 'dv')
-            ->addSelect('dv')
-            ->innerJoin('dv.producto', 'p')
-            ->addSelect('p')
-            ->andWhere('v.usuario = :usuarioId')
-            ->setParameter('usuarioId', $usuarioId)
-            ->orderBy('v.id', 'DESC')
-            ->getQuery()
-            ->getResult();
+        ->andWhere('v.Id_usuario = :Id_usuario')
+        ->setParameter('Id_usuario', $usuarioId)
+        ->orderBy('v.id', 'DESC')
+        ->getQuery()
+        ->getResult();
+    }
+
+    public function findVentaWithDetalle(int $ventaId): ?Venta
+    {
+        return $this->createQueryBuilder('v')
+        ->leftJoin('v.Id_usuario', 'u')
+        ->addSelect('u')
+        ->leftJoin('v.Detalle', 'dv')
+        ->addSelect('dv')
+        ->leftJoin('dv.Id_producto', 'p')
+        ->addSelect('p')
+        ->leftJoin('p.Id_beneficio', 'b')
+        ->addSelect('b')
+        ->andWhere('v.id = :ventaId')
+        ->setParameter('ventaId', $ventaId)
+        ->getQuery()
+        ->getOneOrNullResult();
     }
 
     public function findVentaByBeneficioConRelaciones(int $beneficioId): array
@@ -130,23 +143,23 @@ class VentaRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-     public function findVentaByCreador(int $creador): array
+     public function findVentaByCreador(string $creador): array
     {
         return $this->createQueryBuilder('v')
-            ->distinct()
-            ->innerJoin('v.usuario', 'u')
-            ->addSelect('u')
-            ->innerJoin('v.detallesVenta', 'dv')
-            ->addSelect('dv')
-            ->innerJoin('dv.producto', 'p')
-            ->addSelect('p')
-            ->innerJoin('p.beneficio', 'b')
-            ->addSelect('b')
-            ->andWhere('b.creador = :creador')
-            ->setParameter('creador', $creador)
-            ->orderBy('v.id', 'DESC')
-            ->getQuery()
-            ->getResult();
+        ->distinct()
+        ->innerJoin('v.Id_usuario', 'u')
+        ->addSelect('u')
+        ->innerJoin('v.Detalle', 'dv')
+        ->addSelect('dv')
+        ->innerJoin('dv.Id_producto', 'p')
+        ->addSelect('p')
+        ->innerJoin('p.Id_beneficio', 'b')
+        ->addSelect('b')
+        ->andWhere('b.Creador = :creador')
+        ->setParameter('creador', $creador)
+        ->orderBy('v.id', 'DESC')
+        ->getQuery()
+        ->getResult();
     }
     
 //    /**

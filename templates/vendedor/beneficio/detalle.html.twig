@@ -24,12 +24,16 @@
                         <span>{{ beneficio.producto.nombre }}</span>
                     </div>
                     <div>
+                        <span>Imagen</span>
+                        <img src="{{ asset(beneficio.imagen) }}">
+                    </div>
+                    <div>
                         <span>Fecha de inicio</span>
-                        <span>{{ beneficio.fecha_inicio }}</span>
+                        <span>{{ beneficio.fechaInicio ? beneficio.fechaInicio|date('d/m/Y') : '-' }}</span>
                     </div>
                     <div>
                         <span>Fecha de fin</span>
-                        <span>{{ beneficio.fecha_fin }}</span>
+                        <span>{{ beneficio.fechaFin ? beneficio.fechaFin|date('d/m/Y') : '-' }}</span>
                     </div>
                     <div>
                         <span>Estado</span>
@@ -42,6 +46,15 @@
                 </div>
 
                 <div>
+                {% if yaAnotado %}
+                    <span class="badge-inscripto">Ya estás anotado</span>
+                {% else %}
+                    <form method="post" action="{{ path('beneficio_anotarse_vendedor', { beneficioId: beneficio.id }) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('anotarse_beneficio_' ~ beneficio.id) }}">
+                        <button type="submit" class="button-confirm">Anotarse al beneficio</button>
+                    </form>
+                {% endif %}
+
                     <a href="{{ path('beneficio_lista_vendedor') }}">
                         Volver al listado
                     </a>

@@ -1,1 +1,70 @@
 {% extends 'pendiente/layout.html.twig' %}
+
+{% block title %}Cuenta pendiente de aprobación{% endblock %}
+
+{% block body %}
+
+    <body class="inicio-pendiente">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+        <div>
+            <div>
+                <div>
+                    <p>Estado de cuenta: Pendiente</p>
+                    <h1>
+                        Tu cuenta está en revisión antes de habilitar el acceso completo
+                    </h1>
+                    <p>
+                        Ya iniciaste sesión en la plataforma. Actualmente tu perfil tiene el rol
+                        pendiente, por lo que las funciones operativas y de gestión se habilitarán
+                        una vez que un administrador valide tu cuenta.
+                    </p>
+
+                    <div>
+                        <a href="#como-funciona">
+                            Qué sigue ahora
+                        </a>
+                    </div>
+                <img src="{{ asset('images/branding/imagen-pendiente.png') }}">
+                </div>
+
+                <div id="como-funciona">
+                    <h2>Qué podés esperar en este estado</h2>
+
+                    <div>
+                        <div>
+                            <h3>Revisión de permisos</h3>
+                            <p>
+                                Un administrador revisará tu solicitud y asignará el perfil que
+                                corresponda según tu actividad dentro del sistema.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Acceso gradual al sistema</h3>
+                            <p>
+                                Una vez aprobado tu rol, al volver a ingresar accederás a las
+                                secciones habilitadas para tu perfil sin necesidad de crear otra cuenta.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Soporte y consultas</h3>
+                            <p>
+                                Si notás que el estado tarda demasiado,
+                                comunicate con el área encargada de administrar los usuarios.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+    </body>
+{% endblock %}

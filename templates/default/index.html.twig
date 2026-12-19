@@ -24,17 +24,18 @@
                     </p>
 
                     <div>
-                        <a href="{#{ path('app_login') }#}">
+                        <a href="{{ path('app_login') }}">
                             Iniciar sesión
                         </a>
-                        <a href="{#{ path('app_register') }#}">
+                        <a href="{{ path('usuario_crear') }}">
                             Solicitar acceso
                         </a>
-                        <a href="#como-funciona">
+                        <a href="{{ path('info_default') }}">
                             Cómo funciona
                         </a>
                     </div>
                 </div>
+                <img src="{{ asset('images/branding/imagen-no-logueado.png') }}" alt="Equipo armando piezas del sistema">
 
                 <div id="como-funciona">
                     <h2>Qué ofrece el sistema</h2>
@@ -65,11 +66,51 @@
                         </div>
                     </div>
                 </div>
+                <div class="lista-no-logueado">
+                    <section>
+                        <div>
+                            <div>
+                                <h1>{{ titulo|default('Beneficios más activos') }}</h1>
+                                <a href="{{ path('usuario_crear') }}">Solicitar acceso</a>
+                            </div>
+
+                            <div>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Imagen</th>
+                                            <th>Nombre</th>
+                                            <th>Descripción</th>
+                                            <th>Fecha de inicio</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for beneficio in beneficios %}
+                                            <tr>
+                                                <td><img src="{{ asset(beneficio.imagen) }}"></td>
+                                                <td>{{ beneficio.nombre }}</td>
+                                                <td>{{ beneficio.descripcion|default('') }}</td>
+                                                <td>{{ beneficio.fechaInicio ? beneficio.fechaInicio|date('d/m/Y') : '-' }}</td>
+                                            </tr>
+                                        {% else %}
+                                            <tr>
+                                                <td colspan="4">No hay beneficios disponibles por el momento.</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            <div class="paginacion">
+                                {{ knp_pagination_render(beneficios) }}
+                            </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>
-{% block footer %}
-    {{ parent() }}
-{% endblock %}
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
     </body>
 {% endblock %}
 

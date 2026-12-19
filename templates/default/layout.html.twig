@@ -8,16 +8,15 @@
             </a>
 
             <div>
-                <a href="#como-funciona">Cómo funciona</a>
-                <a href="#beneficios">Beneficios</a>
+                <a href="{{ path('info_default') }}">Cómo funciona</a>
             </div>
 
             <div>
-                <a href="{#{ path('app_login') }#}">
+                <a href="{{ path('app_login') }}">
                     Iniciar sesión
                 </a>
 
-                <a href="{#{ path('app_register') }#}">
+                <a href="{{ path('usuario_crear') }}">
                     Registrarse
                 </a>
             </div>
@@ -36,9 +35,9 @@
             </div>
             
             <div>
-                <a href="#como-funciona">Cómo funciona</a>
-                <a href="{#{ path('app_login') }#}">Iniciar sesión</a>
-                <a href="{#{ path('app_register') }#}">Solicitar acceso</a>
+                <a href="{{ path('info_default') }}">Cómo funciona</a>
+                <a href="{{ path('app_login') }}">Iniciar sesión</a>
+                <a href="{{ path('usuario_crear') }}">Solicitar acceso</a>
             </div>
     
             <span>© {{ 'now'|date('Y') }} Sistema de Beneficios</span>

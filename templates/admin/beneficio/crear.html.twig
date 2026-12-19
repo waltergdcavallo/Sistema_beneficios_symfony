@@ -14,16 +14,17 @@
         {{ parent() }}
     {% endblock %}
 
-    <div>
+    <section>
+        <div>
 
-        <h1>Crear beneficio</h1>
-        
-        <a href="{{ path('beneficio_lista_admin') }}">Volver a la lista</a>
+            <h1>Crear beneficio</h1>
 
-    </div>
+            <a href="{{ path('beneficio_lista_admin') }}">Volver a la lista</a>
 
-    {{ include('shared/_form.html.twig') }}
+        </div>
 
+        {{ include('shared/_form.html.twig') }}
+    </section>
     {% block footer %}
         {{ parent() }}
     {% endblock %}

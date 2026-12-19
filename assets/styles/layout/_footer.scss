@@ -2,48 +2,58 @@
 
 .footer-no-logueado {
     width: 100%;
+    max-width: 100%;
+    margin-top: auto;
     flex: 1 0 auto;
     display: flex;
     flex-direction: column;
-    background-color: abs.$no-logueado-primario;
-    color: abs.$no-logueado-fondo;
-    border-top: 2px solid abs.$no-logueado-secundario;
-    padding-bottom: 100px;
+    background-color: abs.$no-logueado-fondo;
+    color: abs.$no-logueado-primario;
+    border-top: 2px solid abs.$no-logueado-primario;
+    padding: 1.35rem 1.5rem 1.5rem;
+    box-shadow: 0 -8px 24px rgba(abs.$no-logueado-primario, 0.08);
 
     > div {
         width: 100%;
+        max-width: 100%;
         flex: 1 0 auto;
-        padding: 3.25rem 2.25rem 2.75rem;
+        background-color: abs.$no-logueado-primario;
+        color: abs.$no-logueado-fondo;
+        border: 1.5px solid abs.$no-logueado-secundario;
+        border-radius: 26px;
+        padding: 2.5rem 2rem;
         display: flex;
         flex-wrap: wrap;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 1.5rem 2rem;
+        gap: 1.75rem 2rem;
+        box-shadow: 0 12px 28px rgba(abs.$no-logueado-primario, 0.18);
     }
 
     > div > div:first-child {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.75rem;
+        gap: 0.8rem;
         max-width: 38ch;
 
         > span {
             display: inline-flex;
             align-items: center;
-            padding: 0.4rem 0.95rem;
+            padding: 0.42rem 1rem;
             border-radius: 999px;
             background-color: abs.$no-logueado-fondo;
             color: abs.$no-logueado-primario;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             font-weight: 700;
             letter-spacing: 0.02em;
+            border: 1px solid abs.$no-logueado-acento;
         }
 
         > p {
             margin: 0;
-            font-size: 0.92rem;
-            line-height: 1.55;
+            font-size: 0.93rem;
+            line-height: 1.6;
             color: abs.$no-logueado-fondo;
             opacity: 0.92;
         }
@@ -53,40 +63,30 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.65rem;
+        gap: 0.6rem;
 
         > a {
-            margin-top: 30px;
             display: inline-flex;
             align-items: center;
-            padding: 0.5rem 1.05rem;
+            padding: 0.48rem 1.05rem;
             border-radius: 999px;
             font-size: 0.9rem;
             font-weight: 600;
             text-decoration: none;
-            background-color: abs.$no-logueado-fondo;
-            color: abs.$no-logueado-primario;
+            background-color: rgba(abs.$no-logueado-acento, 0.22);
+            color: abs.$no-logueado-fondo;
             border: 1px solid abs.$no-logueado-acento;
             transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
             &:hover {
-                background-color: abs.$no-logueado-acento;
+                background-color: abs.$no-logueado-fondo;
                 color: abs.$no-logueado-primario;
+                border-color: abs.$no-logueado-fondo;
                 transform: translateY(-2px);
             }
 
             &:nth-child(2) {
-                background-color: abs.$no-logueado-acento;
-                color: abs.$no-logueado-primario;
-                border-color: abs.$no-logueado-acento;
-
-                &:hover {
-                    background-color: abs.$no-logueado-fondo;
-                }
-            }
-
-            &:last-child {
-                background-color: abs.$no-logueado-secundario;
+                background-color: rgba(abs.$no-logueado-secundario, 0.28);
                 color: abs.$no-logueado-fondo;
                 border-color: abs.$no-logueado-secundario;
 
@@ -96,25 +96,42 @@
                     border-color: abs.$no-logueado-fondo;
                 }
             }
+
+            &:last-child {
+                background-color: abs.$no-logueado-acento;
+                color: abs.$no-logueado-primario;
+                border-color: abs.$no-logueado-fondo;
+                font-weight: 700;
+
+                &:hover {
+                    background-color: abs.$no-logueado-fondo;
+                    color: abs.$no-logueado-primario;
+                    border-color: abs.$no-logueado-secundario;
+                }
+            }
         }
     }
 
     > div > span:last-child {
         display: inline-flex;
         align-items: center;
-        padding: 0.45rem 0.95rem;
+        padding: 0.45rem 1rem;
         border-radius: 999px;
-        background-color: abs.$no-logueado-secundario;
+        background-color: rgba(abs.$no-logueado-acento, 0.18);
         color: abs.$no-logueado-fondo;
+        border: 1px solid rgba(abs.$no-logueado-acento, 0.5);
         font-size: 0.82rem;
         font-weight: 600;
     }
 
     @media (max-width: 768px) {
+        padding: 1rem 1rem 1.25rem;
+
         > div {
+            border-radius: 22px;
+            padding: 2rem 1.35rem;
             flex-direction: column;
             align-items: flex-start;
-            padding: 1.5rem 1.15rem;
         }
     }
 }
@@ -128,7 +145,7 @@
     flex-direction: column;
     background-color: abs.$admin-fondo;
     color: abs.$admin-primario;
-    border-top: 2px solid abs.$admin-secundario;
+    border-top: 2px solid abs.$admin-primario;
     padding: 1.35rem 1.5rem 1.5rem;
     box-shadow: 0 -8px 24px rgba(abs.$admin-primario, 0.08);
 
@@ -252,7 +269,7 @@
     flex-direction: column;
     background-color: abs.$super-admin-secundario;
     color: abs.$super-admin-primario;
-    border-top: 2px solid abs.$super-admin-fondo;
+    border-top: 2px solid abs.$super-admin-primario;
     padding: 1.35rem 1.5rem 1.5rem;
     box-shadow: 0 -8px 24px rgba(abs.$super-admin-primario, 0.14);
 
@@ -285,7 +302,7 @@
             align-items: center;
             padding: 0.42rem 1rem;
             border-radius: 999px;
-            background-color: abs.$super-admin-secundario;
+            background-color: white;
             color: abs.$super-admin-primario;
             font-size: 0.86rem;
             font-weight: 700;
@@ -297,7 +314,7 @@
             margin: 0;
             font-size: 0.93rem;
             line-height: 1.6;
-            color: abs.$super-admin-secundario;
+            color: abs.$super-admin-fondo;
             opacity: 0.94;
         }
     }
@@ -317,7 +334,7 @@
             font-weight: 600;
             text-decoration: none;
             background-color: rgba(abs.$super-admin-fondo, 0.22);
-            color: abs.$super-admin-secundario;
+            color: white;
             border: 1px solid abs.$super-admin-fondo;
             transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
@@ -375,19 +392,19 @@
     flex: 1 0 auto;
     display: flex;
     flex-direction: column;
-    background-color: abs.$vendedor-primario;
-    color: abs.$vendedor-fondo;
+    background-color: abs.$vendedor-fondo;
+    color: abs.$vendedor-acento;
     border-top: 2px solid abs.$vendedor-acento;
     padding: 1.35rem 1.5rem 1.5rem;
-    box-shadow: 0 -8px 24px rgba(abs.$vendedor-fondo, 0.12);
+    box-shadow: 0 -8px 24px rgba(abs.$vendedor-acento, 0.12);
 
     > div {
         width: 100%;
         max-width: 100%;
         flex: 1 0 auto;
-        background-color: abs.$vendedor-fondo;
-        color: abs.$vendedor-primario;
-        border: 1.5px solid abs.$vendedor-secundario;
+        background-color: abs.$vendedor-acento;
+        color: abs.$vendedor-secundario;
+        border: 1.5px solid abs.$vendedor-primario;
         border-radius: 26px;
         padding: 2.5rem 2rem;
         display: flex;
@@ -395,7 +412,7 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 1.75rem 2rem;
-        box-shadow: 0 12px 28px rgba(abs.$vendedor-fondo, 0.2);
+        box-shadow: 0 12px 28px rgba(abs.$vendedor-acento, 0.22);
     }
 
     > div > div:first-child {
@@ -410,20 +427,20 @@
             align-items: center;
             padding: 0.42rem 1rem;
             border-radius: 999px;
-            background-color: abs.$vendedor-primario;
-            color: abs.$vendedor-fondo;
+            background-color: abs.$vendedor-secundario;
+            color: abs.$vendedor-acento;
             font-size: 0.86rem;
             font-weight: 700;
             letter-spacing: 0.02em;
-            border: 1px solid abs.$vendedor-secundario;
+            border: 1px solid abs.$vendedor-primario;
         }
 
         > p {
             margin: 0;
             font-size: 0.93rem;
             line-height: 1.6;
-            color: abs.$vendedor-primario;
-            opacity: 0.94;
+            color: abs.$vendedor-fondo;
+            opacity: 0.95;
         }
     }
 
@@ -441,28 +458,28 @@
             font-size: 0.9rem;
             font-weight: 600;
             text-decoration: none;
-            background-color: rgba(abs.$vendedor-secundario, 0.22);
-            color: abs.$vendedor-primario;
-            border: 1px solid abs.$vendedor-secundario;
+            background-color: rgba(abs.$vendedor-secundario, 0.14);
+            color: abs.$vendedor-secundario;
+            border: 1px solid abs.$vendedor-primario;
             transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
             &:hover {
-                background-color: abs.$vendedor-primario;
-                color: abs.$vendedor-fondo;
-                border-color: abs.$vendedor-primario;
+                background-color: abs.$vendedor-secundario;
+                color: abs.$vendedor-acento;
+                border-color: abs.$vendedor-secundario;
                 transform: translateY(-2px);
             }
 
             &:last-child {
                 background-color: abs.$vendedor-secundario;
-                color: abs.$vendedor-fondo;
+                color: abs.$vendedor-acento;
                 border-color: abs.$vendedor-primario;
                 font-weight: 700;
 
                 &:hover {
                     background-color: abs.$vendedor-primario;
-                    color: abs.$vendedor-fondo;
-                    border-color: abs.$vendedor-acento;
+                    color: #2f1466;
+                    border-color: abs.$vendedor-primario;
                 }
             }
         }
@@ -473,9 +490,9 @@
         align-items: center;
         padding: 0.45rem 1rem;
         border-radius: 999px;
-        background-color: rgba(abs.$vendedor-acento, 0.45);
-        color: abs.$vendedor-primario;
-        border: 1px solid abs.$vendedor-secundario;
+        background-color: rgba(abs.$vendedor-primario, 0.25);
+        color: abs.$vendedor-secundario;
+        border: 1px solid abs.$vendedor-primario;
         font-size: 0.82rem;
         font-weight: 600;
     }
@@ -491,6 +508,7 @@
         }
     }
 }
+
 
 .footer-pendiente {
     width: 100%;

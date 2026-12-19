@@ -14,15 +14,19 @@
         {{ parent() }}
     {% endblock %}
 
-    <div>
+        <section>
+        
+            <div>
 
-        <h1>Crear producto</h1>
+            <h1>Crear producto</h1>
 
-        <a href="{{ path('producto_lista_admin') }}">Volver a la lista</a>
+            <a href="{{ path('producto_lista_admin') }}">Volver a la lista</a>
 
-    </div>
+            </div>
 
-    {{ include('shared/_form.html.twig') }}
+            {{ include('shared/_form.html.twig') }}
+
+        </section>
 
     {% block footer %}
         {{ parent() }}

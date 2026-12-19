@@ -35,19 +35,19 @@ class SecurityController extends AbstractController
     public function postLogin(): Response
     {
         if ($this->isGranted('ROLE_SUPER_ADMIN')) {
-            return $this->redirectToRoute('super_admin_inicio');
+            return $this->redirectToRoute('inicio_super_admin');
         }
     
         if ($this->isGranted('ROLE_ADMINISTRADOR')) {
-            return $this->redirectToRoute('admin_inicio');
+            return $this->redirectToRoute('inicio_admin');
         }
     
         if ($this->isGranted('ROLE_VENDEDOR')) {
-            return $this->redirectToRoute('vendedor_inicio');
+            return $this->redirectToRoute('inicio_vendedor');
         }
     
         if ($this->isGranted('ROLE_PENDIENTE')) {
-            return $this->redirectToRoute('pendiente_inicio');
+            return $this->redirectToRoute('inicio_pendiente');
         }
     
         return $this->redirectToRoute('app_login');

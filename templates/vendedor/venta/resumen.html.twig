@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { margin: 28px 26px; }
+        body {
+            font-family: DejaVu Sans, sans-serif;
+            font-size: 11px;
+            color: #1f2937;
+        }
+        .header {
+            border-bottom: 2px solid #1e3a5f;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .header h1 {
+            margin: 0 0 4px;
+            font-size: 17px;
+            color: #1e3a5f;
+        }
+        .meta {
+            font-size: 10.5px;
+            color: #4b5563;
+        }
+        .kpis {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8px 0;
+            margin: 0 -8px 16px;
+        }
+        .kpi-card {
+            background: #f3f6fa;
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            width: 25%;
+            vertical-align: top;
+        }
+        .kpi-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+        .kpi-value {
+            font-size: 13px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        table.detalle {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table.detalle th,
+        table.detalle td {
+            border: 1px solid #cbd5e1;
+            padding: 7px 8px;
+        }
+        table.detalle th {
+            background: #1e3a5f;
+            color: #ffffff;
+            font-size: 10px;
+            text-align: left;
+        }
+        .num { text-align: right; }
+        .center { text-align: center; }
+        .totales td {
+            background: #e2e8f0;
+            font-weight: bold;
+        }
+        .vacio {
+            text-align: center;
+            padding: 18px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Reporte Resumen para Vendedor {{ nombreCompleto }}</h1>
+        <div class="meta">
+            Fecha de emisión: {{ fechaEmision|date('d/m/Y H:i') }}
+        </div>
+    </div>
+
+    <table class="kpis">
+        <tr>
+            <td class="kpi-card">
+                <div class="kpi-label">Ventas registradas</div>
+                <div class="kpi-value">{{ resumen.totalVentas }}</div>
+            </td>
+            <td class="kpi-card">
+                <div class="kpi-label">Productos vendidos</div>
+                <div class="kpi-value">{{ resumen.totalProductosVendidos }}</div>
+            </td>
+            <td class="kpi-card">
+                <div class="kpi-label">Total rendido / entregado</div>
+                <div class="kpi-value">${{ resumen.montoRendido|number_format(2, ',', '.') }}</div>
+            </td>
+            <td class="kpi-card">
+                <div class="kpi-label">Pendiente de rendición</div>
+                <div class="kpi-value">${{ resumen.montoPendiente|number_format(2, ',', '.') }}</div>
+            </td>
+        </tr>
+    </table>
+
+    <table class="detalle">
+        <thead>
+            <tr>
+                <th># Venta</th>
+                <th>Fecha</th>
+                <th class="center">Cant. productos</th>
+                <th class="num">Monto venta</th>
+                <th class="num">Rendido / Entregado</th>
+                <th class="num">Pendiente</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in resumen.filas %}
+                <tr>
+                    <td>#{{ fila.venta.id }}</td>
+                    <td>{{ fila.venta.FechaVenta ? fila.venta.FechaVenta|date('d/m/Y') : '-' }}</td>
+                    <td class="center">{{ fila.cantidadProductos }}</td>
+                    <td class="num">${{ fila.montoVenta|number_format(2, ',', '.') }}</td>
+                    <td class="num">${{ fila.montoRendido|number_format(2, ',', '.') }}</td>
+                    <td class="num">${{ fila.montoPendiente|number_format(2, ',', '.') }}</td>
+                    <td>{{ fila.estadoRendicion }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7" class="vacio">No hay ventas registradas para este vendedor.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        {% if resumen.filas is not empty %}
+            <tfoot>
+                <tr class="totales">
+                    <td colspan="2">Totales</td>
+                    <td class="center">{{ resumen.totalProductosVendidos }}</td>
+                    <td class="num">${{ resumen.montoTotal|number_format(2, ',', '.') }}</td>
+                    <td class="num">${{ resumen.montoRendido|number_format(2, ',', '.') }}</td>
+                    <td class="num">${{ resumen.montoPendiente|number_format(2, ',', '.') }}</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        {% endif %}
+    </table>
+</body>
+</html>

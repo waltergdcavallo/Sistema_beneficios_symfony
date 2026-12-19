@@ -14,61 +14,50 @@
         {{ parent() }}
     {% endblock %}
 
-    <section>
-        <div>
+        <section>
             <div>
-                <h1>Listado de ventas</h1>
-                <a href="{{ path('venta_crear_admin') }}">
-                    Nueva venta
-                </a>
-            </div>
-
-            <div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Imagen</th>
-                            <th>Nombre</th>
-                            <th>Fecha de inicio</th>
-                            <th>Creador</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for beneficio in beneficios %}
+                <div>
+                    <h1>Listado de ventas</h1>
+                    <a href="{{ path('venta_crear_admin') }}">
+                        Nueva venta
+                    </a>
+                </div>
+                <div>
+                    <table>
+                        <thead>
                             <tr>
-                                <td>
-                                    {% if beneficio.imagen %}
-                                        <img src="{{ asset(beneficio.imagen) }}" alt="Imagen de {{ beneficio.nombre }}">
-                                    {% else %}
-                                        <img src="{{ asset('images/default-beneficio.png') }}">
-                                    {% endif %}
-                                </td>
-                                <td>{{ beneficio.nombre }}</td>
-                                <td>{{ beneficio.fecha_inicio }}</td>
-                                <td>{{ beneficio.creador }}</td>
-                                <td>
-                                    <span>
-                                        {{ beneficio.estado.value }}
-                                    </span>
-                                </td>
-                                <td>
-                                    <a href="{{ path('beneficio_detalle_admin', {beneficioId: beneficio.id}) }}">
-                                        Ver detalle
-                                    </a>
-                                </td>
+                                <th>Venta</th>
+                                <th>Fecha de venta</th>
+                                <th>Cantidad</th>
+                                <th>Monto</th>
+                                <th>Acciones</th>
                             </tr>
-                        {% else %}
-                            <tr>
-                                <td colspan="6">No hay registros cargados.</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {% for venta in ventas %}
+                                <tr>
+                                    <td>
+                                        <span>Venta #{{ venta.id }}</span>
+                                    </td>
+                                    <td>{{ venta.fechaVenta ? venta.fechaVenta|date('d/m/Y') : '-' }}</td>
+                                    <td>{{ venta.Cantidad ?? '-' }}</td>
+                                    <td>${{ venta.Monto }}</td>
+                                    <td>
+                                        <a href="{{ path('venta_detalle_admin', {ventaId: venta.id}) }}">
+                                            Ver detalle
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="5">No hay ventas cargadas.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
     
     {% block footer %}
         {{ parent() }}

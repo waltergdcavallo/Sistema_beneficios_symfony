@@ -65,7 +65,7 @@ class ProductoService
             throw new \DomainException('El producto debe tener un nombre.');
         }
 
-        if ($this->productoRepository->findOneBy(['nombre' => $nombre]) !== null) {
+        if ($this->productoRepository->findOneBy(['Nombre' => $nombre]) !== null) {
             throw new \DomainException('Ya existe un producto con ese nombre.');
         }
 
@@ -89,12 +89,41 @@ class ProductoService
         //
     }
 
-    public function borrar(Producto $producto): Producto
+    public function borrar(Producto $producto): void
     {
         $this->validarParaBorrar($producto);
-        
-        $this->entityManager->remove($producto);
-        $this->entityManager->flush();
+
+        $this->entityManager->wrapInTransaction(function () use ($producto): void {
+            /** @var array<int, \App\Entity\Venta> $ventasAsociadas */
+            $ventasAsociadas = [];
+
+            foreach ($producto->getVentas() as $detalleVenta) {
+                $venta = $detalleVenta->getIdVenta();
+                if ($venta && $venta->getId() !== null) {
+                    $ventasAsociadas[$venta->getId()] = $venta;
+                }
+
+                $this->entityManager->remove($detalleVenta);
+            }
+
+            $beneficio = $producto->getIdBeneficio();
+            if ($beneficio !== null) {
+                $beneficio->setProducto(null);
+                $producto->setIdBeneficio(null);
+            }
+
+            $this->entityManager->flush();
+
+            foreach ($ventasAsociadas as $venta) {
+                foreach ($venta->getDetalle() as $otroDetalle) {
+                    $this->entityManager->remove($otroDetalle);
+                }
+                $this->entityManager->remove($venta);
+            }
+
+            $this->entityManager->remove($producto);
+            $this->entityManager->flush();
+        });
     }
 
     private function validarParaBorrar(Producto $producto): void

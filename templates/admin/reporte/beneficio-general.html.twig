@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1f2937; }
+        h1 { margin: 0 0 4px; font-size: 17px; }
+        .meta { color: #4b5563; margin-bottom: 14px; }
+        .imagen { max-height: 140px; border: 1px solid #cbd5e1; margin-bottom: 12px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; }
+        th { background: #f1f5f9; width: 35%; }
+    </style>
+</head>
+<body>
+    <h1>Reporte General - {{ beneficio.Nombre }}</h1>
+    <div class="meta">Fecha de emisión: {{ fechaEmision|date('d/m/Y H:i') }}</div>
+
+    {% if imagenDataUri %}
+        <img class="imagen" src="{{ imagenDataUri }}" alt="Imagen de beneficio">
+    {% endif %}
+
+    <table>
+        <tr><th>Nombre</th><td>{{ beneficio.Nombre }}</td></tr>
+        <tr><th>Descripción</th><td>{{ beneficio.Descripcion }}</td></tr>
+        <tr><th>Fecha de inicio</th><td>{{ beneficio.FechaInicio ? beneficio.FechaInicio|date('d/m/Y') : '-' }}</td></tr>
+        <tr><th>Fecha de finalización</th><td>{{ beneficio.FechaFin ? beneficio.FechaFin|date('d/m/Y') : '-' }}</td></tr>
+        <tr><th>Estado</th><td>{{ beneficio.Estado ? beneficio.Estado.value : '-' }}</td></tr>
+        <tr><th>Monto total recaudado</th><td>${{ metricas.montoTotalRecaudado|number_format(2, ',', '.') }}</td></tr>
+        <tr><th>Cantidad de ventas realizadas</th><td>{{ metricas.cantidadVentas }}</td></tr>
+        <tr><th>Cantidad de productos vendidos</th><td>{{ metricas.cantidadProductosVendidos }}</td></tr>
+    </table>
+</body>
+</html>

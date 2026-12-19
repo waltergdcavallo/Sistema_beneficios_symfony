@@ -1,0 +1,67 @@
+{% extends 'vendedor/layout.html.twig' %}
+
+{% block title %}Listado de mis ventas{% endblock %}
+
+{% block body %}
+    <div class="lista-vendedor">
+        {% block navbar %}
+            {{ parent() }}
+        {% endblock %}
+
+        {% block messages %}
+            {{ parent() }}
+        {% endblock %}
+
+        <section>
+            <div>
+                <h1>Listado de ventas</h1>
+                <a href="{{ path('venta_crear_vendedor') }}">
+                    Nueva venta
+                </a>
+                <a href="{{ path('venta_reporte_vendedor') }}" class="button-confirm" target="_blank" rel="noopener">
+                    Descargar reporte PDF
+                </a>
+        
+                <div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Venta</th>
+                                <th>Fecha de venta</th>
+                                <th>Cantidad</th>
+                                <th>Monto</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for venta in ventas %}
+                                <tr>
+                                    <td>
+                                        <span>Venta #{{ venta.id }}</span>
+                                    </td>
+                                    <td>{{ venta.fechaVenta ? venta.fechaVenta|date('d/m/Y') : '-' }}</td>
+                                    <td>{{ venta.Cantidad ?? '-' }}</td>
+                                    <td>${{ venta.Monto }}</td>
+                                    <td>
+                                        <a href="{{ path('venta_detalle_vendedor', {ventaId: venta.id}) }}">
+                                            Ver detalle
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="5">No hay ventas cargadas.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        {% block footer %}
+            {{ parent() }}
+        {% endblock %}
+    </div>
+{% endblock %}

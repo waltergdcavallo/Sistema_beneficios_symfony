@@ -17,11 +17,12 @@ class UsuarioRepository extends ServiceEntityRepository
         parent::__construct($registry, Usuario::class);
     }
 
-    public function findUsuariosAlfabeticamente(): Query
+    public function findUsuariosAlfabeticamente(): array
     {
         return $this->createQueryBuilder('u')
-        ->orderBy('u.nombre', 'ASC')
-        ->getQuery();
+        ->orderBy('u.Nombre', 'ASC')
+        ->getQuery()
+        ->getResult();
     }
 
     public function findTopByVentas(?int $beneficioId = null, int $limit = 1): array

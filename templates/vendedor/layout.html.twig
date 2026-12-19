@@ -3,22 +3,24 @@
 {% block navbar %}
     <nav class="navbar-vendedor" aria-label="Navegación de vendedor">
         <div>
-            <a href="{#{ path('app_home') }#}">
+            <a href="{{ path('inicio_vendedor') }}">
                 Sistema de Beneficios
             </a>
 
             <div>
-                <a href="{#{ path('venta_index') }#}">Ventas</a>
-                <a href="{#{ path('producto_index') }#}">Productos</a>
-                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
+                <a href="{{ path('venta_lista_vendedor') }}">Mis ventas</a>
+                <a href="{{ path('beneficio_lista_vendedor') }}">Beneficios activos</a>
+                <a href="{{ path('historial_lista_vendedor') }}">Mi historial</a>
             </div>
 
             <div>
                 <span>Vendedor</span>
-
-                <a href="{#{ path('app_perfil') }#}">
-                    <img src="{#{ asset('images/avatar-default.png') }#}" alt="Foto de perfil">
+                <a href="{{ path('perfil_vendedor') }}">
+                    <img src="{{ asset(app.user.foto) }}">
                     <span>Ver perfil</span>
+                </a>
+                <a href="{{ path('app_logout') }}">
+                    Cerrar sesión
                 </a>
             </div>
         </div>
@@ -33,13 +35,6 @@
                 <p>
                     Gestión de ventas, stock de productos y beneficios vigentes para vendedores.
                 </p>
-            </div>
-
-            <div>
-                <a href="{#{ path('venta_index') }#}">Ventas</a>
-                <a href="{#{ path('producto_index') }#}">Productos</a>
-                <a href="{#{ path('beneficio_index') }#}">Beneficios</a>
-                <a href="{#{ path('app_perfil') }#}">Mi perfil</a>
             </div>
 
             <span>© {{ 'now'|date('Y') }} Sistema de Beneficios</span>

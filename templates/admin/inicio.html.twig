@@ -1,9 +1,73 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block navbar %}
-    {{ parent() }}
-{% endblock %}
+{% block title %}Panel de administración{% endblock %}
 
-{% block messages %}
-    {{ parent() }}
+{% block body %}
+
+    <body class="inicio-admin">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+
+        <div>
+            <div>
+                <div>
+                    <p>Panel de administración</p>
+                    <h1>
+                        Gestioná beneficios, usuarios y operaciones desde un solo lugar
+                    </h1>
+                    <p>
+                        Supervisá el estado de los beneficios vigentes, revisá solicitudes y
+                        administrá el catálogo, el stock y las ventas según las tareas asignadas a
+                        tu rol de administrador.
+                    </p>
+
+                    <div>
+                        <a href="{{ path('beneficio_lista_admin') }}">
+                            Beneficios
+                        </a>
+                        <a href="{{ path('app_logout') }}">
+                            Cerrar sesión
+                        </a>
+                    </div>
+                </div>
+                <img src="{{ asset('images/branding/imagen-admin.png') }}" alt="Equipo armando piezas del sistema">
+
+                <div id="areas-gestion">
+                    <h2>Accesos y gestión del sistema</h2>
+
+                    <div>
+                        <div>
+                            <h3>Beneficios y vigencia</h3>
+                            <p>
+                                Creá, editá y controlá beneficios con fechas de inicio y fin,
+                                estados y seguimiento de inscripciones de los usuarios.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Usuarios y aprobaciones</h3>
+                            <p>
+                                Revisá cuentas pendientes y organizá el acceso de los usuarios
+                                dentro de la plataforma según corresponda.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3>Stock y operaciones</h3>
+                            <p>
+                                Consultá productos, disponibilidad y movimientos de ventas con
+                                trazabilidad de cantidades y estados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+    </body>
 {% endblock %}

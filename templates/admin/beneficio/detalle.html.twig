@@ -16,7 +16,7 @@
     <section>
         <div>
             <div>
-                <h1>{{ beneficio.nombre }}</h1>
+                <h1>{{ beneficio.nombre|capitalize }}</h1>
 
                 <div>
                     <div>
@@ -25,15 +25,19 @@
                     </div>
                     <div>
                         <span>Producto</span>
-                        <span>{{ beneficio.producto.nombre }}</span>
+                        <span>{{ beneficio.producto ? beneficio.producto.nombre : "Sin producto asignado"}}</span>
+                    </div>
+                    <div>
+                        <span>Imagen</span>
+                        <img src="{{ asset(beneficio.imagen) }}">
                     </div>
                     <div>
                         <span>Fecha de inicio</span>
-                        <span>{{ beneficio.fecha_inicio }}</span>
+                        <span>{{ beneficio.fechaInicio ? beneficio.fechaInicio|date('d/m/Y') : '-' }}</span>
                     </div>
                     <div>
                         <span>Fecha de fin</span>
-                        <span>{{ beneficio.fecha_fin }}</span>
+                        <span>{{ beneficio.fechaFin ? beneficio.fechaFin|date('d/m/Y') : '-' }}</span>
                     </div>
                     <div>
                         <span>Estado</span>
@@ -46,6 +50,9 @@
                 </div>
 
                 <div>
+                    <a href="{{ path('beneficio_editar_admin', {beneficioId: beneficio.id}) }}">
+                        Editar
+                    </a>
                     <a href="{{ path('beneficio_lista_admin') }}">
                         Volver al listado
                     </a>

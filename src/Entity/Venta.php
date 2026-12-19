@@ -28,7 +28,7 @@ class Venta
     /**
      * @var Collection<int, DetalleVenta>
      */
-    #[ORM\OneToMany(targetEntity: DetalleVenta::class, mappedBy: 'Id_venta')]
+    #[ORM\OneToMany(targetEntity: DetalleVenta::class, mappedBy: 'Id_venta', cascade: ['persist'])]
     private Collection $Detalle;
 
     #[ORM\ManyToOne(inversedBy: 'Ventas')]

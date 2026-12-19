@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1f2937; }
+        h1 { margin: 0 0 4px; font-size: 17px; }
+        .meta { color: #4b5563; margin-bottom: 14px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #cbd5e1; padding: 7px 8px; }
+        th { background: #f1f5f9; text-align: left; }
+        .num { text-align: right; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de Productos - {{ beneficio.Nombre }}</h1>
+    <div class="meta">Fecha de emisión: {{ fechaEmision|date('d/m/Y H:i') }}</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th class="num">Stock inicial</th>
+                <th class="num">Cantidad vendida</th>
+                <th class="num">Stock actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in productos %}
+                <tr>
+                    <td>{{ item.producto.Nombre }}</td>
+                    <td class="num">{{ item.stockInicial }}</td>
+                    <td class="num">{{ item.cantidadVendida }}</td>
+                    <td class="num">{{ item.stockActual }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">No hay productos asociados a este beneficio.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

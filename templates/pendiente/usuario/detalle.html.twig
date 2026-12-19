@@ -15,24 +15,26 @@
     <section>
         <div>
             <div>
-                <h1>{{ usuario.nombre }}</h1>
+                <div>
+                    <a href="{{ path('inicio_pendiente') }}">
+                        Volver al inicio
+                    </a>
+                </div>
+                
+                <h1>{{ usuario.nombre|capitalize }}</h1>
 
                 <div>
                     <div>
                         <span>Foto</span>
-                        {% if usuario.foto %}
-                            <img src="{{ asset(usuario.foto) }}" alt="Foto de {{ usuario.nombre }}">
-                        {% else %}
-                            <span>Sin foto</span>
-                        {% endif %}
+                            <img src="{{ asset(usuario.foto) }}">
                     </div>
                     <div>
                         <span>Nombre</span>
-                        <span>{{ usuario.nombre }}</span>
+                        <span>{{ usuario.nombre|capitalize }}</span>
                     </div>
                     <div>
                         <span>Apellido</span>
-                        <span>{{ usuario.apellido }}</span>
+                        <span>{{ usuario.apellido|capitalize }}</span>
                     </div>
                     <div>
                         <span>DNI</span>
@@ -52,14 +54,8 @@
                     </div>
                     <div>
                         <span>Rol</span>
-                        <span>{{ usuario.rol }}</span>
+                        <span>Pendiente</span>
                     </div>
-                </div>
-
-                <div>
-                    <a href="{{ path('inicio_pendiente') }}">
-                        Volver al inicio
-                    </a>
                 </div>
             </div>
         </div>

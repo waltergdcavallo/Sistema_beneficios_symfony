@@ -3,6 +3,10 @@
 @use 'base/typography';
 @use 'base/base';
 @use 'components/buttons';
+@use 'components/pdf';
 @use 'layout/index' as layout;
 @use 'pages/inicio';
+@use 'pages/login';
+@use 'pages/info';
+@use 'pages/page';
 @use 'themes/index' as font;
