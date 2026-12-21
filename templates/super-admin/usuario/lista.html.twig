@@ -53,11 +53,39 @@
                                         Super Admin
                                     {% elseif rol == 'ROLE_PENDIENTE' %}
                                         Pendiente
+                                        <details class="pdf-dropdown pdf-dropdown--izquierda">
+                                            <summary class="button-confirm">Validar</summary>
+                                            <div class="pdf-dropdown__menu" role="menu">
+                                                <form method="post"
+                                                      action="{{ path('usuario_validar_rol_super_admin', { id: usuario.id }) }}"
+                                                      onsubmit="return confirm('{{ ('¿Seguro que querés asignar el rol Admin a ' ~ usuario.NombreYApellido ~ '?')|e('js') }}');">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('validar_rol_' ~ usuario.id) }}">
+                                                    <input type="hidden" name="rol" value="ROLE_ADMIN">
+                                                    <button type="submit" class="pdf-dropdown__option" role="menuitem">Rol Admin</button>
+                                                </form>
+
+                                                <form method="post"
+                                                      action="{{ path('usuario_validar_rol_super_admin', { id: usuario.id }) }}"
+                                                      onsubmit="return confirm('{{ ('¿Seguro que querés asignar el rol Vendedor a ' ~ usuario.NombreYApellido ~ '?')|e('js') }}');">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('validar_rol_' ~ usuario.id) }}">
+                                                    <input type="hidden" name="rol" value="ROLE_VENDEDOR">
+                                                    <button type="submit" class="pdf-dropdown__option" role="menuitem">Rol Vendedor</button>
+                                                </form>
+
+                                                <form method="post"
+                                                      action="{{ path('usuario_validar_rol_super_admin', { id: usuario.id }) }}"
+                                                      onsubmit="return confirm('{{ ('¿Seguro que querés asignar el rol Super Admin a ' ~ usuario.NombreYApellido ~ '?')|e('js') }}');">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('validar_rol_' ~ usuario.id) }}">
+                                                    <input type="hidden" name="rol" value="ROLE_SUPER_ADMIN">
+                                                    <button type="submit" class="pdf-dropdown__option" role="menuitem">Rol Super Admin</button>
+                                                </form>
+                                            </div>
+                                        </details>
                                     {% endif %}
                                 {% endfor %}
                                 </td>
                                 <td>
-                                    <a href="{#{ path('usuario_detalle_super_admin', {usuarioId: usuario.id}) }#}">
+                                    <a href="{{ path('usuario_detalle_super_admin', {usuarioId: usuario.id}) }}">
                                         Ver usuario
                                     </a>
                                 </td>
@@ -82,4 +110,3 @@
 
     </body>
 {% endblock %}
-

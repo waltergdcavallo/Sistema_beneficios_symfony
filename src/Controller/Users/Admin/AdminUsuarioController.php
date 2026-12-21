@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use App\Service\UsuarioService;
 use App\Form\UsuarioType;
 use App\Entity\Usuario;
+use App\Enum\UserRole;
 use Symfony\Component\String\Slugger\SluggerInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Filesystem\Filesystem;
@@ -159,4 +160,50 @@ class AdminUsuarioController extends AbstractBaseController
 
         return $this->redirectToRoute('perfil_admin');
     }
+
+    #[Route('/usuario/lista/pendientes', name: 'usuario_pendiente_lista_admin', methods: ['GET'])]
+    public function usuarioPendienteListaAdmin(Request $request): Response {
+
+        $queryOrItems = $this->usuarioService->obtenerPendientes();
+
+        $usuarios = $this->paginator->paginate(
+            $queryOrItems,
+            $request->query->getInt('page', 1),
+            5
+        );
+
+        return $this->render('admin/usuario/lista.html.twig', [
+            'usuarios' => $usuarios,
+        ]);
+    }
+
+    #[Route('/{id}/validar-rol', name: 'usuario_validar_rol_admin', methods: ['POST'])]
+     public function validarRolAdmin(
+         Usuario $usuario,
+         Request $request,
+         UsuarioService $usuarioService,
+     ): Response {
+         $token = (string) $request->request->get('_token');
+         if (!$this->isCsrfTokenValid('validar_rol_' . $usuario->getId(), $token)) {
+             $this->addFlash('error', 'Token de seguridad inválido.');
+             return $this->redirectToRoute('usuario_pendiente_lista_admin');
+         }
+ 
+         $rolValor = (string) $request->request->get('rol');
+         $nuevoRol = UserRole::tryFrom($rolValor);
+ 
+         if ($nuevoRol === null) {
+             $this->addFlash('error', 'El rol seleccionado no es válido.');
+             return $this->redirectToRoute('usuario_pendiente_lista_admin');
+         }
+ 
+         $usuarioService->cambiarRol($usuario, $nuevoRol);
+         $this->addFlash('success', sprintf(
+             'Se actualizó el rol de %s a %s.',
+             $usuario->getNombreYApellido(),
+             $nuevoRol->value
+         ));
+ 
+         return $this->redirectToRoute('usuario_pendiente_lista_admin');
+     }
 }

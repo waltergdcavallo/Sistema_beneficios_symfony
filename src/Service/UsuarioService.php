@@ -137,4 +137,15 @@ class UsuarioService
          throw new \DomainException('No se puede eliminar un super administrador.');
         }
     }
+
+    public function cambiarRol(Usuario $usuario, UserRole $nuevoRol): void
+    {
+        $usuario->setRoles($nuevoRol);
+        $this->entityManager->flush();
+    }
+
+    public function obtenerAdministradoresCreadores(): array
+    {
+        return $this->usuarioRepository->findAdministradoresCreadores();
+    }
 }

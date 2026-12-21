@@ -42,6 +42,7 @@ class UsuarioType extends AbstractType
                 $builder->add('roleEnum', EnumType::class, [
                 'class' => UserRole::class,
                 'label' => 'Rol',
+                'required' => true,
                 'choice_label' => static fn (UserRole $role): string => $role->label(),
                 'placeholder' => 'Seleccioná un rol',
             ]);

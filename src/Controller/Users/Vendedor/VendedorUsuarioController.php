@@ -155,4 +155,27 @@ class VendedorUsuarioController extends AbstractBaseController
 
         return $this->redirectToRoute('perfil_vendedor');
     }
+
+    #[Route('/vendedor/administradores', name: 'usuario_admin_lista_vendedor', methods: ['GET'])]
+    public function usuarioAdminListaVendedor(UsuarioService $usuarioService, Request $request): Response
+    {
+        /** @var Usuario|null $vendedor */
+        $vendedor = $this->getUser();
+
+        if (!$vendedor instanceof Usuario) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $queryOrItems = $usuarioService->obtenerAdministradoresCreadores();
+        
+        $usuarios = $this->paginator->paginate(
+            $queryOrItems,
+            $request->query->getInt('page', 1),
+            5
+        );
+
+        return $this->render('vendedor/usuario/lista.html.twig', [
+            'usuarios' => $usuarios,
+        ]);
+    }
 }

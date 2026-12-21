@@ -170,6 +170,11 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+    
+    public function setRoleEnum(UserRole $roleEnum): static
+    {
+        return $this->setRoles($roleEnum);
+    }
 
     public function getRoles(): array
     {

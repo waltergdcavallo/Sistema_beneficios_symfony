@@ -22,7 +22,7 @@ class VendedorHistorialController extends AbstractBaseController
     ) {}
 
     #[Route('/historial/lista/', name: 'historial_lista_vendedor')]
-    public function historialListaVendedor(): Response
+    public function historialListaVendedor(Request $request): Response
     {
         /** @var Usuario|null $usuario */
         $usuario = $this->getUser();
@@ -32,9 +32,16 @@ class VendedorHistorialController extends AbstractBaseController
         }
 
         $usuarioId=$usuario->getId();
+        $queryOrItems = $this->historialService->obtenerHistorialPorUsuario($usuarioId);
+        
+        $historial = $this->paginator->paginate(
+            $queryOrItems,
+            $request->query->getInt('page', 1),
+            5
+        );
 
         return $this->render('vendedor/historial/lista.html.twig', [
-            'historiales' => $historial=$this->historialService->obtenerHistorialPorUsuario($usuarioId),
+            'historiales' => $historial,
         ]);
     }
 

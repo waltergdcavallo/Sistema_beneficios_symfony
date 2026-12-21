@@ -1,0 +1,69 @@
+{% extends 'vendedor/layout.html.twig' %}
+
+{% block title %}Listado de usuarios{% endblock %}
+
+{% block body %}
+
+    <body class="lista-vendedor">
+
+    {% block navbar %}
+        {{ parent() }}
+    {% endblock %}
+    
+    {% block messages %}
+        {{ parent() }}
+    {% endblock %}
+
+    <section>
+        <div>
+            <div>
+                <h1>Listado de administradores de beneficios asociados</h1>
+            </div>
+
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Telefono</th>
+                            <th>Email</th>
+                            <th>Beneficio asociado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for fila in usuarios %}
+                            {% set usuario = fila.usuario %}
+                            <tr>
+                                <td>
+                                    {% set foto = usuario.Foto|default('images/default/avatar.png') %}
+                                    <img src="{{ asset(foto) }}" alt="{{ usuario.Nombre|default('') }}">
+                                </td>
+                                <td>{{ usuario.nombre }}</td>
+                                <td>{{ usuario.apellido }}</td>
+                                <td>{{ usuario.telefono }}</td>
+                                <td>{{ usuario.email }}</td>
+                                <td>{{ fila.beneficioNombre|default('Sin beneficio') }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6">No hay registros cargados.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+                <div class="paginacion">
+                    {{ knp_pagination_render(usuarios) }}
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    {% block footer %}
+        {{ parent() }}
+    {% endblock %}
+
+    </body>
+{% endblock %}

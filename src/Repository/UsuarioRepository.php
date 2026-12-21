@@ -3,6 +3,9 @@
 namespace App\Repository;
 
 use App\Entity\Usuario;
+use App\Entity\Beneficio;
+use App\Entity\Historial;
+use App\Enum\UserRole;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Query;
@@ -67,25 +70,39 @@ class UsuarioRepository extends ServiceEntityRepository
 
     public function findVendedores(): array
     {
-        return $this->findByRol('vendedor');
+        return $this->findByRol(UserRole::ROLE_VENDEDOR);
     }
 
     public function findAdministradores(): array
     {
-        return $this->findByRol('admin');
+        return $this->findByRol(UserRole::ROLE_ADMINISTRADOR);
     }
 
     public function findPendientes(): array
     {
-        return $this->findByRol('pendiente');
+        return $this->findByRol(UserRole::ROLE_PENDIENTE);
     }
 
-    private function findByRol(string $valor): array
+    private function findByRol(UserRole $rol): array
     {
         return $this->createQueryBuilder('u')
-            ->andWhere('u.rol = :valor')
-            ->setParameter('valor', $valor)
+            ->andWhere('u.Roles = :rol')
+            ->setParameter('rol', $rol)
             ->orderBy('u.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findAdministradoresCreadores(): array
+    {
+        return $this->createQueryBuilder('u')
+            ->select('u AS usuario', 'b.Nombre AS beneficioNombre')
+            ->leftJoin(Beneficio::class, 'b', 'WITH', 'LOWER(TRIM(b.Creador)) = LOWER(TRIM(u.Email))')
+            ->andWhere('u.Roles = :rolAdmin')
+            ->setParameter('rolAdmin', UserRole::ROLE_ADMINISTRADOR)
+            ->orderBy('u.Apellido', 'ASC')
+            ->addOrderBy('u.Nombre', 'ASC')
+            ->addOrderBy('b.Nombre', 'ASC')
             ->getQuery()
             ->getResult();
     }

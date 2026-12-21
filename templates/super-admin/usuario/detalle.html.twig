@@ -66,18 +66,23 @@
                 </div>
 
                 <div>
-                    <a href="{{ path('perfil_editar_super_admin') }}" class="button-confirm">
-                        Editar perfil
+                    <a href="{{ path('usuario_editar_super_admin', {usuarioId: usuario.id}) }}" class="button-confirm">
+                        Editar usuario
                     </a>
                     <a href="{{ path('inicio_super_admin') }}">
                         Volver al inicio
                     </a>
-                    {% if usuario.Foto !="images/default/superadmin/avatar-super-admin.png"%}
-                        <form method="post" action="{{ path('usuario_borrar_foto_super_admin') }}" onsubmit="return confirm('¿Querés volver a la foto por defecto? Se borrará tu foto actual.');">
-                            <input type="hidden" name="_token" value="{{ csrf_token('foto_defecto_' ~ usuario.id) }}">
-                            <button type="submit" class="button-cancel">Borrar foto</button>
-                        </form>
+                    {% if (es_super|default(0)) == 1 %}
+                        {% if usuario.Foto != 'images/default/superadmin/avatar-super-admin.png' %}
+                            <form method="post"
+                                  action="{{ path('usuario_borrar_foto_super_admin') }}"
+                                  onsubmit="return confirm('{{ '¿Querés volver a la foto por defecto? Se borrará tu foto actual.'|e('js') }}');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('foto_defecto_' ~ usuario.id) }}">
+                                <button type="submit" class="button-cancel">Borrar foto</button>
+                            </form>
+                        {% endif %}
                     {% endif %}
+
                 </div>
             </div>
         </div>
